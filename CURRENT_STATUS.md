@@ -24,7 +24,15 @@ _Last reconciled: 2026-12-30_
 - Exact prerelease candidate commit `3076b7ca5018a6a5c47757648dc3e05e838986a7` passed exact-head workflow [52882446777](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52882446777): Python compilation, full pytest suite, and HACS validation all passed. Previous exact-head workflow [52880065975](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52880065975) passed Python compilation/tests and HACS validation on the prior feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`.
 - Earlier exact-head workflow [52879688208](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879688208) passed all jobs on `659ed95f3966f07f20f974aca1692fa80eb19d06`.
 
-## Implemented capabilities
+## Physical Home Assistant troubleshooting — options-flow translations
+
+- User confirmed that the two Configure menu rows appeared blank and the feed-link screen showed only the Done checkbox, with no URLs.
+- Root cause found in repository packaging: the custom integration had `strings.json` but no `translations/en.json`. Home Assistant's custom-integration runtime reads compiled files from `translations/`; it does not load `strings.json` directly.
+- Added `custom_components/linq_shelley/translations/en.json` with the complete existing config/options translations and added a regression test requiring it to match `strings.json`.
+- Fix commits: runtime translation file `5076d51b2f305706f6c8b885e511fafcc11faef9`; parity test `a7fff33c601204a911ca77c57d1c5914d2810a63`.
+- Exact-head CI is pending. The user's installed 1.6.0b1 is unchanged; a corrected prerelease has not been authorized or published.
+- No feed tokens were rotated, revoked, or displayed in chat. Both draft PRs remain open, draft, and unmerged.
+
 
 - Each school coordinator parses Breakfast and Lunch from one existing LINQ request per polling cycle.
 - Legacy configured-meal sensor data and existing configured-meal calendar unique IDs are preserved.
