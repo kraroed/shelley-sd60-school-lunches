@@ -48,3 +48,40 @@ Do not implement these candidates until the user has clarified which outcomes ma
 ## Decision log
 
 No new feature proposal has been approved at the initial 2026-12-30 baseline. Awaiting the user's ideas and priorities.
+
+
+## Accepted direction — Per-school shareable meal calendars
+
+### Shareable school meal calendars — Accepted for design
+
+- **User problem / benefit:** Allow parents, caregivers, and other family members who do not use Home Assistant to follow each school's upcoming breakfast and lunch menus.
+- **Expected behavior:** Provide an independently shareable calendar for each of the six schools, automatically maintained from the integration's LINQ menu data. Target a rolling 14-day horizon, subject to actual menu data availability.
+- **Target surface:** Integration calendar export and optionally Google Calendar synchronization; user-facing setup and sharing documentation.
+- **Required source data:** Parsed school/date/meal/menu items and any verified menu-group details already obtained by the coordinator.
+- **Evidence that the source supports it:** Existing integration sensors and calendar entities already represent school menu data. Live availability and completeness across all six schools still require verification.
+- **Compatibility impact:** Preserve existing Home Assistant calendar entities and entity IDs. Treat external feeds/calendars as an additive feature.
+- **Privacy and safety considerations:** Public iCalendar links are bearer links: anyone who obtains a link may be able to read its feed. Use unguessable per-school tokens, HTTPS, token rotation/revocation, and avoid embedding private household data. Google API access requires explicit user OAuth authorization and carefully scoped permissions.
+- **Failure/degraded behavior:** Retain last known good events where appropriate, indicate stale data in feed metadata or diagnostics where supported, and never silently turn API failure into an empty valid menu. Ensure expired events are removed and menu changes update stable event identities rather than creating duplicates.
+- **Acceptance criteria:**
+  1. Each school has a separate calendar export.
+  2. Each feed covers the next 14 calendar days where LINQ provides data.
+  3. Breakfast and lunch are distinguishable, with school name and menu details.
+  4. Menu corrections update existing events; repeated refreshes do not duplicate events.
+  5. The rolling window advances and expired events are removed.
+  6. Feed access can be revoked/rotated without exposing Home Assistant credentials.
+  7. A non-Home-Assistant user can subscribe and receive updates through a supported calendar client.
+  8. API failures, missing menu data, and confirmed no-menu days remain distinguishable.
+  9. Tests cover serialization, stable UIDs, escaping/time zones, updates, deletions, rolling dates, and access control.
+- **Automated tests:** Unit tests for event generation and iCalendar serialization; integration tests for feed access and synchronization; regression tests for menu edits, no-menu dates, API failures, and rolling date boundaries.
+- **Home Assistant validation:** Verify external HTTPS reachability and subscription from Google Calendar and Apple Calendar using accounts/devices that do not have Home Assistant access.
+- **Decision:** Accepted for design; implementation architecture awaits user choice.
+
+### Architecture choices to resolve
+
+1. **iCalendar subscription feed:** Publish one token-protected HTTPS `.ics` URL per school. Calendar apps subscribe to the URL and refresh on their own schedule. A feed must be reachable from outside the home network; the user must understand that anyone with the secret URL can access it.
+2. **Direct Google Calendar synchronization:** With explicit Google OAuth, create and maintain six secondary Google calendars. This can provide native Google sharing controls and faster synchronization, but adds Google credential setup, token storage/refresh, API scopes, quota/error handling, and ongoing OAuth maintenance.
+3. **Both:** Implement the portable iCalendar feed first, then add Google API synchronization as an optional second delivery method if the user wants it.
+
+A Home Assistant iCalendar API integration exists and can expose selected Home Assistant calendar entities as iCalendar feeds. Evaluate whether it can safely provide the per-school feed requirement before implementing a custom HTTP feed endpoint. Do not assume it provides all desired token, isolation, and maintenance semantics without testing.
+
+No Google OAuth client, public endpoint, calendar, or feed should be created until the architecture and sharing model are confirmed.
