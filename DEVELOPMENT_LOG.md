@@ -1,5 +1,14 @@
 # Development Log
 
+## 2026-12-30 — Prepare grouped-calendar prerelease candidate 1.6.0b3
+
+- User explicitly authorized preparing a 1.6.0b3 prerelease candidate for review; publication was not authorized.
+- Updated the integration manifest from 1.6.0b2 to 1.6.0b3 and moved the grouped calendar-description changes into a dedicated changelog section.
+- Candidate scope: deterministic menu-group ordering, Shared Items last, retention of ungrouped source items, and best-effort HTML bold headings with plain-text DESCRIPTION fallback.
+- Prior implementation head passed exact-head workflow [52905218482](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52905218482); subsequent documentation-updated head passed exact-head workflow [52907929590](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52907929590). The new version-bumped candidate requires its own exact-head CI.
+- Installed HA remains on 1.6.0b2. Physical grouped-description and bold-heading rendering remains unverified.
+- No tag or GitHub release was created. No tokens were rotated or revoked. PR #2 and PR #3 remain open, draft, and unmerged.
+
 ## 2026-12-31 — Grouped calendar description exact-head CI passes
 
 - Exact PR #3 head `86f235ab2c353b18e3fb7763680c1599d87084fb` passed workflow [52905218482](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52905218482).
