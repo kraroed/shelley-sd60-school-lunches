@@ -45,16 +45,25 @@ class LinqCoordinator(DataUpdateCoordinator[dict[str, list[str]]]):
         try:
             # One LINQ request supplies both meal sessions for this school.
             payload = await self.client.async_get_menu(today, today + timedelta(days=13))
-            self.menus = {
+            menus = {
                 MEAL_BREAKFAST: parse_menu(payload, MEAL_BREAKFAST),
                 MEAL_LUNCH: parse_menu(payload, MEAL_LUNCH),
             }
-            self.menu_groups_by_meal = {
+            menu_groups_by_meal = {
                 MEAL_LUNCH: parse_menu_groups(payload, MEAL_LUNCH),
             }
+            if (
+                self.last_successful_update is None
+                or menus != self.menus
+                or menu_groups_by_meal != self.menu_groups_by_meal
+            ):
+                # Keep event LAST-MODIFIED stable between polls when menu content
+                # has not changed, so subscribed clients do not see false updates.
+                self.last_successful_update = dt_util.utcnow()
+            self.menus = menus
+            self.menu_groups_by_meal = menu_groups_by_meal
             # Preserve the existing coordinator data contract used by sensors.
             self.menu_groups = self.menu_groups_by_meal.get(self.meal, {})
-            self.last_successful_update = dt_util.utcnow()
             return self.menus.get(self.meal, {})
         except LinqError as err:
             raise UpdateFailed(f"{self.school_name}: {err}") from err
