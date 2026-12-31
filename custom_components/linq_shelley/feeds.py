@@ -141,7 +141,7 @@ def _format_menu_description(
     }
     available_groups = {name: values for name, values in available_groups.items() if values}
     if not available_groups:
-        return "\\n".join(items), None
+        return "\n".join(items), None
 
     preferred_order = ("Main Menu", "Hot n Ready", "Grab N Go", "Second Line")
     ordered_names = [name for name in preferred_order if name in available_groups]
@@ -173,7 +173,7 @@ def _format_menu_description(
         html_lines.extend(f"• {html.escape(item, quote=True)}" for item in ungrouped)
 
     html_description = "<html><body>" + "<br>".join(html_lines) + "</body></html>"
-    return "\\n".join(plain_lines), html_description
+    return "\n".join(plain_lines), html_description
 
 
 class CalendarFeedManager:
