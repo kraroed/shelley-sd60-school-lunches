@@ -143,18 +143,26 @@ class CalendarFeedManager:
         tokens = stored.get("tokens", {})
         if not isinstance(tokens, dict):
             tokens = {}
-        self.tokens = {
-            key: value
-            for key, value in tokens.items()
-            if isinstance(key, str) and isinstance(value, str) and len(value) >= 32
+        expected_keys = {
+            feed_id(school_id, feed_type)
+            for school_id in SCHOOLS
+            for feed_type in FEED_TYPES
         }
+        self.tokens = {}
+        used_tokens: set[str] = set()
         changed = False
-        for school_id in SCHOOLS:
-            for feed_type in FEED_TYPES:
-                key = feed_id(school_id, feed_type)
-                if key not in self.tokens:
-                    self.tokens[key] = secrets.token_urlsafe(32)
-                    changed = True
+        for key in sorted(expected_keys):
+            value = tokens.get(key)
+            if (
+                not isinstance(value, str)
+                or len(value) < 32
+                or not value.isascii()
+                or value in used_tokens
+            ):
+                value = secrets.token_urlsafe(32)
+                changed = True
+            self.tokens[key] = value
+            used_tokens.add(value)
         if changed or self.tokens != tokens:
             await self._async_save()
 
