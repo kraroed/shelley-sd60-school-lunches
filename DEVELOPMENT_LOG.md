@@ -1,3 +1,15 @@
+## 2026-12-31 — Merge calendar feeds and prepare stable 1.6.0
+
+- User authorized moving the validated calendar-feed implementation to `main` and treating real menu-correction propagation as future validation.
+- Marked PR #3 ready for review and squash-merged it. GitHub confirmed merge commit `0f6af5a9ac27827a95fd0d25555959df173f8918`.
+- Exact feature-head workflow [52922110504](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52922110504) passed both jobs: Python compilation/full pytest and HACS validation.
+- Closed PR #2 as superseded after confirming PR #3 includes the governance documentation. Added a PR comment explaining the closure.
+- Prepared stable version `1.6.0` in the integration manifest and changelog. Updated current status and checklist to reflect merge state, physical Apple Calendar validation, and the release gates.
+- The stable candidate still requires a fresh exact-head CI run after these release metadata/documentation changes. No stable tag or GitHub Release has been created yet.
+- The user's installed 1.6.0b4 has already physically validated the active Shelley High School Apple Calendar subscription and grouped plain-text menu readability. Apple Calendar's lack of bold HTML heading rendering is documented as a client limitation.
+- Menu-correction propagation remains pending until a natural correction occurs. Do not change live school menu data to force the test; this is not a stable-release blocker.
+- No feed URLs or bearer tokens were accessed or recorded.
+
 ## 2026-12-31 — Repository refresh and remaining validation clarified
 
 - Refreshed live GitHub state. Feature branch `feature/native-shareable-calendar-feeds` is at `f7019209938936686d8bdbdc9977a45e0a125a92`; exact-head workflow [52921360723](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52921360723) completed successfully. Python compilation/full pytest and HACS validation jobs both passed.
