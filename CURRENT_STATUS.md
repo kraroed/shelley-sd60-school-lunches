@@ -21,8 +21,8 @@ _Last reconciled: 2026-12-30_
 - Feature PR: [#3 — Add native shareable school meal calendar feeds](https://github.com/kraroed/shelley-sd60-school-lunches/pull/3), open, draft, unmerged, targeting `main`.
 - Governance PR: [#2 — Add project governance and continuity documentation](https://github.com/kraroed/shelley-sd60-school-lunches/pull/2), open, draft, unmerged.
 - Prerelease candidate: `1.6.0b1`; manifest and changelog have been updated for opt-in testing.
-- Candidate branch head after version/changelog updates: `165cd0b385774f9257a0b06aafa568e3c99c28a8`.
-- Exact-head CI for the prerelease candidate is pending; previous exact-head workflow [52880065975](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52880065975) passed Python compilation/tests and HACS validation on the prior feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`.
+- Latest candidate-preparation head before this status reconciliation: `830d86aa264c2873f87ae6b94e4cad2e072eedc5`.
+- Exact-head CI for the prerelease candidate is queued; current run [52882397839](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52882397839) is testing head `830d86aa264c2873f87ae6b94e4cad2e072eedc5`. Previous exact-head workflow [52880065975](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52880065975) passed Python compilation/tests and HACS validation on the prior feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`.
 - Earlier exact-head workflow [52879688208](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879688208) passed all jobs on `659ed95f3966f07f20f974aca1692fa80eb19d06`.
 
 ## Implemented capabilities
