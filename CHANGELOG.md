@@ -2,7 +2,13 @@
 
 ## Unreleased
 
-- Format grouped menu choices first in calendar feed descriptions, keep Shared Items last, preserve ungrouped items, and add a best-effort HTML alternative with bold headings for supporting calendar clients.
+## 1.6.0b3 - 2026-12-30 (prepared opt-in prerelease candidate; not published)
+
+- Improve grouped menu descriptions in shareable calendar feeds: list Main Menu, Hot n Ready, Grab N Go, and Second Line choices before their items; keep Shared Items last; retain ungrouped source items under Other Items.
+- Add a best-effort HTML `X-ALT-DESC` with bold group headings for supporting calendar clients while preserving the standard plain-text `DESCRIPTION` fallback.
+- Preserve the existing 18 feed URLs and tokens; this change does not rotate or revoke them.
+
+**Validation:** The grouped-description implementation and documentation-updated PR head passed exact-head CI runs [52905218482](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52905218482) and [52907929590](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52907929590), respectively. The version-bumped 1.6.0b3 candidate commit must pass its own exact-head Python compilation, full pytest suite, and HACS validation before it can be considered ready. Physical rendering of grouped descriptions and bold headings in the user's calendar client remains unverified. This candidate is prepared for review only; no tag or GitHub release has been created.
 
 ## 1.6.0b2 - 2026-12-30 (opt-in prerelease candidate)
 
@@ -11,7 +17,6 @@
 - Retain the 1.6.0b1 calendar-feed functionality: 12 meal calendars and 18 independently tokenized iCalendar feeds.
 
 **Validation:** Exact-head workflow [52890047141](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890047141) passed on translation-fix feature head `3e62ba39faf148f2f0c16cd54417c550e3e4b0cf`. The version-bumped candidate passed its own exact-head CI run [52890509112](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890509112): Python compilation, full pytest suite, and HACS validation all passed. Physical iPhone options-flow verification, external HTTPS reachability, and calendar subscriptions remain outstanding. This candidate is not published; do not create a tag or GitHub release until explicitly authorized.
-
 
 ## 1.6.0b1 - 2026-12-30 (prerelease)
 
@@ -38,7 +43,7 @@
 
 ## 1.4.9 - 2026-10-27
 
-- Add separate Hobbs Middle School lunch sensors for Main Menu, Second Line, and Shared Items.
+- Added separate Hobbs Middle School lunch sensors for Main Menu, Second Line, and Shared Items.
 
 ## 1.4.8 - 2026-10-27
 
@@ -50,7 +55,7 @@
 
 ## 1.4.6 - 2026-10-27
 
-- Log LINQ menu group label fields including null values and value types, to diagnose why menu-group names are missing.
+- Added targeted debug logging for LINQ menu-group labels and object keys to diagnose why menu-group names are missing.
 
 ## 1.4.5 - 2026-10-27
 
@@ -58,7 +63,7 @@
 
 ## 1.4.4 - 2026-10-27
 
-- Added targeted debug logging for LINQ menu-group labels and object keys to help identify main, alternate, and shared menu sections without logging the full API payload.
+- Added targeted debug logging for LINQ menu-group labels and object keys, including null values, to diagnose why menu-group names are missing.
 
 ## 1.4.3 - 2026-10-27
 
