@@ -1,5 +1,15 @@
 # Development Log
 
+## 2026-12-30 — Grouped calendar menu descriptions
+
+- User physically validated one Shelley High School feed in a calendar client and requested that menu choices precede their items, with bold headings.
+- User approved implementation on the existing draft PR #3.
+- Updated feed serialization to order Main Menu, Hot n Ready, Grab N Go, Second Line when present, and Shared Items last. Items absent from groups remain visible under Other Items.
+- Kept standard plain-text DESCRIPTION and added best-effort HTML X-ALT-DESC with bold headings for clients that support it; client-specific rendering remains to be physically checked.
+- Added regression tests for ordering, HTML alternative, and unchanged plain-text behavior when no groups are available.
+- Automated validation and exact-head CI are pending. No feed tokens or URLs were changed; no token rotation occurred. PR #3 remains draft and unmerged.
+
+
 ## 2026-12-30 — Exact-head translation fix passes; prepare corrected prerelease candidate
 
 - Confirmed PR #3 feature head `3e62ba39faf148f2f0c16cd54417c550e3e4b0cf` through exact-head workflow [52890047141](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890047141).
