@@ -1,5 +1,43 @@
 # Changelog
 
+## Unreleased
+
+- No unreleased changes recorded.
+
+## 1.6.0b4 - 2026-12-31 (published prerelease)
+
+- Make all-feed token rotation transactional: persist the complete replacement token set before switching the active in-memory tokens, so a storage failure does not revoke currently active links.
+- Add a regression test proving that a failed token save leaves the existing active tokens unchanged.
+
+**Release and validation:** Published prerelease `1.6.0b4` targets temporary branch `release/1.6.0b4` at exact commit `ffece4a63cfa7f06778d15230783fecf80bd50e1`. Exact-head workflow [52916833862](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52916833862) passed Python compilation, the full pytest suite, and HACS validation. User installed the prerelease and restarted Home Assistant. The user then submitted the authorized rotation; Home Assistant displayed all 18 replacement feed links. The user removed the old Shelley High School subscription from iPhone Apple Calendar and successfully added the replacement link. The menu appears in the intended grouped order and reads adequately. Apple Calendar does not render the optional bold HTML headings; the plain-text fallback is accepted. Treat old feed URLs as revoked; direct negative testing of each old URL was not performed. No bearer URL or token is reproduced here.
+
+## 1.6.0b3 - 2026-12-30 (published prerelease)
+
+- Improve grouped menu descriptions in shareable calendar feeds: list Main Menu, Hot n Ready, Grab N Go, and Second Line choices before their items; keep Shared Items last; retain ungrouped source items under Other Items.
+- Add a best-effort HTML `X-ALT-DESC` with bold group headings for supporting calendar clients while preserving the standard plain-text `DESCRIPTION` fallback.
+- Preserve the existing 18 feed URLs and tokens; this change does not rotate or revoke them.
+
+**Validation:** The published tag and release target commit `3cc03ce2ce1467b7ffa8b6226e65124d10685a9f`; exact-head workflow [52908395761](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52908395761) passed HACS validation, Python compilation, and the full pytest suite. The user has installed 1.6.0b3 in Home Assistant and restarted. The existing Shelley High School iPhone Calendar subscription did not visibly refresh after a calendar-list pull-down refresh. It is listed under the **iCloud** section in the Calendar app's Calendars list; its info panel provides color, event-alert, subscription-details, and unsubscribe controls. Subscription Details showed the Home Assistant feed URL and the **Remove Alerts** and **Remove Attachments** toggles. The bearer URL was inadvertently exposed in chat and is treated as compromised. The user authorized rotation of all 18 links and attempted it on 1.6.0b3; Home Assistant displayed “Unknown error occurred” and no replacement links. A private comparison later confirmed that the Shelley High School lunch token currently shown by the integration was identical to the existing iPhone subscription token. This verifies that this one feed's displayed token had not changed, but does not independently establish all 18 token values or storage state. No successful rotation has been confirmed. Do not retry on 1.6.0b3. A transactional persistence-before-activation fix and regression test are now in Unreleased and require exact-head CI before release. Physical verification of grouped ordering, Shared Items placement, and bold-heading rendering remains pending. Only one feed was previously physically opened over cellular data.
+
+## 1.6.0b2 - 2026-12-30 (opt-in prerelease candidate)
+
+- Correct Home Assistant custom-integration runtime translations by including `translations/en.json`, restoring Configure menu labels and the feed-link description on affected custom installations.
+- Add a regression test requiring the runtime English translation file to remain in parity with `strings.json`.
+- Retain the 1.6.0b1 calendar-feed functionality: 12 meal calendars and 18 independently tokenized iCalendar feeds.
+
+**Validation:** Exact-head workflow [52890047141](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890047141) passed on translation-fix feature head `3e62ba39faf148f2f0c16cd54417c550e3e4b0cf`. The version-bumped candidate passed its own exact-head CI run [52890509112](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890509112): Python compilation, full pytest suite, and HACS validation all passed. Physical iPhone options-flow verification, external HTTPS reachability, and calendar subscriptions remain outstanding. This candidate is not published; do not create a tag or GitHub release until explicitly authorized.
+
+## 1.6.0b1 - 2026-12-30 (prerelease)
+
+- Add breakfast and lunch calendar entities for every school while preserving existing configured-meal entity IDs.
+- Parse both meals from each school's existing LINQ response, without additional polling requests.
+- Add 18 read-only token-protected iCalendar feeds (combined, breakfast-only, and lunch-only for each school), with a rolling 14-day window.
+- Add authenticated options-flow access to feed URLs and all-feed token rotation.
+- Add stable event UIDs and RFC 5545 serialization, escaping, and UTF-8-safe line folding.
+- Preserve the existing `linq_shelley` integration domain and existing configured-meal sensor contract.
+
+**Prerelease validation status:** Automated Python compilation, the full pytest suite, and HACS validation must pass on the exact tagged commit. Physical Home Assistant installation, public HTTPS reachability, and Google/Apple calendar subscription behavior remain to be validated. This prerelease is intended for opt-in testing and is not a stable release.
+
 ## 1.5.3 - 2026-11-12
 
 - Validate the LINQ FamilyMenuSessions response before parsing it, with clearer handling of unexpected response shapes.
@@ -14,7 +52,7 @@
 
 ## 1.4.9 - 2026-10-27
 
-- Add separate Hobbs Middle School lunch sensors for Main Menu, Second Line, and Shared Items.
+- Added separate Hobbs Middle School lunch sensors for Main Menu, Second Line, and Shared Items.
 
 ## 1.4.8 - 2026-10-27
 
@@ -26,7 +64,7 @@
 
 ## 1.4.6 - 2026-10-27
 
-- Log LINQ menu group label fields including null values and value types, to diagnose why menu-group names are missing.
+- Added targeted debug logging for LINQ menu-group labels and object keys to diagnose why menu-group names are missing.
 
 ## 1.4.5 - 2026-10-27
 
@@ -34,7 +72,7 @@
 
 ## 1.4.4 - 2026-10-27
 
-- Added targeted debug logging for LINQ menu-group labels and object keys to help identify main, alternate, and shared menu sections without logging the full API payload.
+- Added targeted debug logging for LINQ menu-group labels and object keys, including null values, to diagnose why menu-group names are missing.
 
 ## 1.4.3 - 2026-10-27
 
@@ -55,7 +93,7 @@
 
 ## 1.4.0 - 2026-10-26
 
-- Renamed the project branding to **Shelley SD60 School Lunches**.
+- Renamed the project branding to **Shelley School District 60 School Lunches**.
 - Updated README, HACS metadata, and GitHub links for `shelley-sd60-school-lunches`.
 - Kept the Home Assistant integration domain `linq_shelley` unchanged to preserve configuration compatibility.
 

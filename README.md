@@ -21,7 +21,10 @@ The integration uses the district's public LINQ Connect menu API. No LINQ accoun
 - Today's menu sensor for every school
 - Tomorrow's menu sensor for every school
 - 14-day menu sensor for every school
-- Calendar entity for every school
+- Separate breakfast and lunch calendar entities for every school (12 total)
+- 18 read-only, token-protected iCalendar feeds: combined, breakfast-only, and lunch-only for each school
+- Authenticated options flow to display feed links and rotate/revoke all feed tokens
+- Rolling 14-day feeds generated from the existing coordinator data without extra LINQ requests
 - Full menu data in entity attributes
 - Separate Shelley High School lunch group sensors for Main Menu, Hot n Ready, Grab N Go, and Shared Items
 - Separate Hobbs Middle School lunch group sensors for Main Menu, Second Line, and Shared Items
@@ -88,9 +91,50 @@ Each school receives:
 - `<School> <Meal> Tomorrow` – item count (or `No menu`), with the complete list in the `menu` attribute
 - `<School> <Meal> Menu` – number of days returned, with the full date-to-items mapping in `menu`
 - `<School> <Meal> 14 Day Menu` – number of days returned, with the full date-to-items mapping in `menu`
-- `<School> <Meal> Calendar` – all-day calendar events for days with menu items
+- `<School> Breakfast Calendar` and `<School> Lunch Calendar` – all-day events with stable event UIDs
 
 The Shelley High and Hobbs Middle lunch group sensors also expose date-to-items mappings for their respective menu groups. Daily sensors use Home Assistant's configured timezone when determining the menu date.
+
+## Shareable calendars
+
+The integration publishes 18 read-only iCalendar subscription feeds:
+
+- One combined breakfast-and-lunch feed for each school
+- One breakfast-only feed for each school
+- One lunch-only feed for each school
+
+The feeds use the same six school coordinators as the sensors. Each school is queried once per polling cycle, and both meal types are parsed from that response. Feed requests do not trigger additional LINQ requests.
+
+### Get the feed links
+
+The integration includes its English Home Assistant runtime translations under `custom_components/linq_shelley/translations/en.json`. These provide the visible options-flow menu labels and the feed-link description on custom installations. A regression test checks that this runtime file stays synchronized with `strings.json`; the corrected packaging was published in prerelease `1.6.0b2` and was physically verified by the user.
+
+1. Open **Settings → Devices & services → Shelley SD60 School Lunches**.
+2. Choose **Configure**.
+3. Select **Show calendar feed links**.
+4. Copy the URL for the school and meal combination you want to share.
+
+The integration generates an independent, unguessable bearer URL for each feed. Anyone who has a URL can read that school's public menu feed. Treat the URLs as shareable secrets.
+
+To revoke every existing feed URL, choose **Configure → Rotate all calendar feed links** and confirm. All 18 old URLs stop working and new URLs are generated.
+
+### External access requirement
+
+To share feeds with people outside your home network, configure a publicly reachable **HTTPS** Home Assistant external URL and ensure your Home Assistant instance is reachable from the internet (for example through a supported secure remote-access setup). If no HTTPS external URL is configured, the options flow shows relative paths and warns that they are not externally shareable yet.
+
+### Calendar clients and update timing
+
+The iCalendar URLs can be subscribed to by calendar clients that support iCalendar URL subscriptions, including Google Calendar, Apple Calendar, and Outlook. Google Calendar URL subscriptions are added from its web interface; the Google Calendar mobile app does not provide the add-by-URL workflow.
+
+Each feed contains the next 14 local calendar days for which LINQ menu data is available. The integration refreshes its source data according to the configured polling interval. Calendar providers decide when they re-fetch subscribed URLs, so changes may take additional time to appear in an external calendar. The integration does not write to Google accounts or require Google OAuth. The integration's first all-feed rotation attempt on 1.6.0b3 failed with Home Assistant's generic “Unknown error occurred” response. The transactional fix in 1.6.0b4 persists the complete replacement token set before activating it. The user installed 1.6.0b4, submitted the rotation, and Home Assistant returned to the feed-link screen displaying all 18 feeds. The user then removed the old Shelley High School subscription from iPhone Apple Calendar and successfully added the newly copied replacement feed. Treat all pre-rotation feed URLs as revoked; subscribers must use replacement links. The previously exposed bearer URL is intentionally omitted from this documentation. The UI confirmation and successful replacement subscription establish the user-facing rotation workflow; the old URLs were not independently probed for negative responses.
+
+The earlier iPhone observation that the existing subscription did not visibly refresh after an app refresh remains a client-side observation; it did not establish the provider's refresh interval or indicate a feed-generation failure. Calendar providers control when they re-fetch subscribed URLs.
+
+Each event has a stable UID based on school, meal, and date, so a menu correction retains the same event identity when a calendar provider refreshes the feed.
+
+### Menu choices in calendar descriptions
+
+For schools with LINQ menu groups, the plain-text event description lists menu choices first in a predictable order: Main Menu, Hot n Ready, Grab N Go, Second Line (when present), and Shared Items last. Items are listed beneath their group, and any ungrouped source items are retained under Other Items. Feeds also include a best-effort HTML `X-ALT-DESC` with bold group headings for calendar clients that support that extension; the standard plain-text `DESCRIPTION` remains available as a fallback. Calendar apps vary in their support for rich descriptions, so bold headings are not guaranteed in every client. Physical validation on iPhone Apple Calendar confirmed that the Shelley High School menu is listed in the intended grouped order and reads adequately, but the client does not render the bold HTML headings. Plain-text readability is accepted; bold formatting is a best-effort enhancement and is not guaranteed.
 
 ## LINQ configuration
 
@@ -116,7 +160,7 @@ python -m compileall -q custom_components/linq_shelley
 python -m pytest -q
 ```
 
-The tests cover all six district building IDs, LINQ date normalization, breakfast/lunch filtering, menu de-duplication, known menu-group labels, API request parameters, malformed responses, HTTP errors, and connection failures.
+The tests cover all six district building IDs, LINQ date normalization, breakfast/lunch parsing from one response, menu de-duplication, known menu-group labels, API request parameters, malformed responses, HTTP errors, connection failures, calendar event UIDs, iCalendar serialization and escaping, UTF-8-safe line folding, 18-feed token isolation, and token rotation.
 
 ## License
 

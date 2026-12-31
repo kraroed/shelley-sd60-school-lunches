@@ -13,5 +13,35 @@
     "abort": {
       "already_configured": "Shelley SD60 School Lunches is already configured."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Shareable school calendars",
+        "menu_options": {
+          "show_feeds": "Show calendar feed links",
+          "rotate_feeds": "Rotate all calendar feed links"
+        }
+      },
+      "show_feeds": {
+        "title": "Shareable calendar feed links",
+        "description": "{feeds}",
+        "data": {
+          "done": "Done viewing feed links"
+        }
+      },
+      "rotate_feeds": {
+        "title": "Rotate calendar feed links",
+        "description": "This revokes all 18 existing feed URLs immediately. Anyone subscribed to an old URL will stop receiving updates. New links will be shown after rotation.",
+        "data": {
+          "confirm": "I understand that all existing feed links will be revoked"
+        }
+      }
+    },
+    "abort": {
+      "feeds_unavailable": "Calendar feeds are not currently loaded. Try again after the integration has finished setting up.",
+      "rotation_cancelled": "Feed-link rotation was cancelled.",
+      "done": "Finished viewing calendar feed links."
+    }
   }
 }
