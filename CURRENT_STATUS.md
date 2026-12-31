@@ -66,10 +66,19 @@ Baseline parent: `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`
 
 This documentation pass is separate from feature implementation. New implementation proposals should first be recorded and evaluated in `IMPLEMENTATION_ROADMAP.md`.
 
-## Next acceptance criteria
+## Shareable calendar implementation — in progress
 
-1. Reconcile the confirmed 18-feed requirement in the roadmap.
-2. Decide whether phase one is iCalendar feeds only, with direct Google Calendar synchronization deferred as optional phase two.
-3. Evaluate 18-feed management and external HTTPS access using the existing Home Assistant iCalendar API integration.
-4. Design dual-meal parsing from one LINQ response per school while preserving existing entity IDs.
-5. Define migration, tests, and physical Home Assistant acceptance criteria before implementation.
+- User approved native Shelley-managed iCalendar feeds as phase one; direct Google Calendar API synchronization is deferred.
+- Target: 18 read-only feeds (combined, breakfast-only, lunch-only for each of six schools).
+- Approved design: `CALENDAR_FEED_ARCHITECTURE.md`.
+- Feature branch: `feature/native-shareable-calendar-feeds`, based on the governance documentation branch head.
+- Runtime work is authorized but not yet complete. No release or physical Home Assistant validation has occurred.
+
+### Implementation gates
+
+1. Parse both meals from one existing LINQ request per school without changing legacy sensor data.
+2. Add six complementary calendar entities while preserving all existing entity unique IDs.
+3. Implement 18 token-isolated RFC 5545 feeds with 14-day rolling windows and authenticated link management.
+4. Add token rotation and safe external URL handling.
+5. Add unit/integration tests for parsing, entity compatibility, serialization, feed isolation, and token rotation.
+6. Pass exact-head CI, then complete physical Home Assistant and external calendar-client validation before release.
