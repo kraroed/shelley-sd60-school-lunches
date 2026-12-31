@@ -20,7 +20,7 @@ def _menus():
     return {
         "Breakfast": {
             "2026-01-05": ["Pancakes, syrup", "Fresh fruit"],
-            "2026-01-18": ["Out of range"],
+            "2026-01-18": ["Within range"],
         },
         "Lunch": {
             "2026-01-05": ["Pizza; cheese", "Salad"],
@@ -59,6 +59,7 @@ def test_combined_feed_contains_both_meals_and_school_metadata():
     assert body.endswith("END:VCALENDAR\r\n")
     assert "SUMMARY:Breakfast: Pancakes\\, syrup" in body
     assert "SUMMARY:Lunch: Pizza\\; cheese" in body
+    assert "SUMMARY:Breakfast: Within range" in body
     assert "LOCATION:Dean Goodsell Elementary" in body
     assert "LAST-MODIFIED:20260105T120000Z" in body
     assert "UID:dean_goodsell-breakfast-20260105@linq-shelley" in body
