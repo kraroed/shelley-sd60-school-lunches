@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import datetime, timedelta
 import logging
 
 from homeassistant.core import HomeAssistant
@@ -29,6 +29,7 @@ class LinqCoordinator(DataUpdateCoordinator[dict[str, list[str]]]):
         # Retain the configured meal for legacy sensors and existing entity IDs.
         self.meal = meal
         self.menus: dict[str, dict[str, list[str]]] = {}
+        self.last_successful_update: datetime | None = None
         self.menu_groups: dict[str, dict[str, list[str]]] = {}
         self.menu_groups_by_meal: dict[str, dict[str, dict[str, list[str]]]] = {}
         super().__init__(
@@ -53,6 +54,7 @@ class LinqCoordinator(DataUpdateCoordinator[dict[str, list[str]]]):
             }
             # Preserve the existing coordinator data contract used by sensors.
             self.menu_groups = self.menu_groups_by_meal.get(self.meal, {})
+            self.last_successful_update = dt_util.utcnow()
             return self.menus.get(self.meal, {})
         except LinqError as err:
             raise UpdateFailed(f"{self.school_name}: {err}") from err
