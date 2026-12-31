@@ -6,10 +6,12 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_SCAN_INTERVAL
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.storage import Store
 
 from .api import LinqClient
 from .const import DOMAIN, DISTRICT_ID, MEAL_LUNCH, CONF_MEAL, SCHOOLS
 from .coordinator import LinqCoordinator
+from .feeds import CalendarFeedManager, CalendarFeedView, STORAGE_KEY, STORAGE_VERSION
 
 PLATFORMS = ["sensor", "calendar"]
 
@@ -40,7 +42,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if isinstance(result, Exception):
             coordinators[school_id].last_update_success = False
 
-    hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinators
+    domain_data = hass.data.setdefault(DOMAIN, {})
+    if not domain_data.get("feed_view_registered"):
+        hass.http.register_view(CalendarFeedView(hass))
+        domain_data["feed_view_registered"] = True
+
+    feed_manager = CalendarFeedManager(hass, coordinators)
+    await feed_manager.async_load()
+    domain_data["feed_manager"] = feed_manager
+    domain_data[entry.entry_id] = coordinators
+
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
@@ -48,5 +59,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if ok:
-        hass.data[DOMAIN].pop(entry.entry_id, None)
+        domain_data = hass.data.get(DOMAIN, {})
+        domain_data.pop(entry.entry_id, None)
+        domain_data["feed_manager"] = None
     return ok
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Revoke stored public feed URLs when the integration entry is removed."""
+    store = Store(hass, STORAGE_VERSION, STORAGE_KEY)
+    await store.async_remove()
