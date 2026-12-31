@@ -115,6 +115,7 @@ def serialize_calendar(
                 "BEGIN:VEVENT",
                 f"UID:{uid}",
                 f"DTSTAMP:{stamp}",
+                f"LAST-MODIFIED:{stamp}",
                 f"DTSTART;VALUE=DATE:{event_date:%Y%m%d}",
                 f"DTEND;VALUE=DATE:{event_date + timedelta(days=1):%Y%m%d}",
                 f"SUMMARY:{escape_ical_text(summary)}",
@@ -224,6 +225,7 @@ class CalendarFeedManager:
             feed_type,
             menus,
             groups,
+            now=getattr(coordinator, "last_successful_update", None),
         )
         return body, not coordinator.last_update_success
 
