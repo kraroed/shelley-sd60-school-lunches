@@ -9,76 +9,49 @@ _Last reconciled: 2026-12-30_
 - Baseline `main` HEAD: `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`
 - Integration domain: `linq_shelley`
 - Integration version in manifest: `1.5.3`
-- Latest `main` commit: **Add regression tests and strengthen CI** (2026-11-13); `main` remains unchanged during governance work.
-- Open issues at baseline audit: none found
-- Open pull requests at baseline audit: none found
+- Existing baseline exact-head CI run [43380365006](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/43380365006) passed Python compile/tests and HACS validation.
+- Governance branch exact-head CI run [52871649348](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52871649348) passed both jobs.
+- Open issues: none returned by the latest repository search.
+- Draft PR #2 and draft PR #3 are open and unmerged.
 
-## CI baseline
+## Active work — native shareable calendar feeds
 
-Exact-HEAD workflow run:
-- Run: [43380365006](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/43380365006)
-- Commit: `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`
-- Result: completed successfully on 2026-11-13.
-- Python compile and tests: passed.
-- HACS validation: passed.
-
-This is the verified CI baseline for `main`; separate exact-head validation for the governance branch is recorded below.
-
-## Governance branch validation
-
-- Draft PR: [#2 — Add project governance and continuity documentation](https://github.com/kraroed/shelley-sd60-school-lunches/pull/2)
-- Branch: `docs/project-governance-baseline`
-- Latest HEAD: `22cfe22383673427d2c99062f350999491e201d5`
-- Exact-head workflow run: [52871649348](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52871649348)
-- Result: completed successfully; HACS validation and Python compile/tests both passed.
-- Artifacts: none reported.
-- PR state: open, draft, unmerged. `main` remains at `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`.
-- Live repository check on 2026-12-30: no open issues found.
+- Approved design: `CALENDAR_FEED_ARCHITECTURE.md`.
+- Feature branch: `feature/native-shareable-calendar-feeds`.
+- Feature PR: [#3 — Add native shareable school meal calendar feeds](https://github.com/kraroed/shelley-sd60-school-lunches/pull/3), open, draft, unmerged, targeting `main`.
+- Governance PR: [#2 — Add project governance and continuity documentation](https://github.com/kraroed/shelley-sd60-school-lunches/pull/2), open, draft, unmerged.
+- Feature commit under test: `a88a7968f1944c934747ebf908954f1a4af2bcb5`, correcting the rolling-window test assertion after the prior CI run.
+- Previous feature head: `0e49783fd69f9294a0d13e458d0ebd9f47913275`.
+- Previous exact-head workflow [52878702067](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52878702067) completed with failure: Python compile passed, 41 tests passed, one test failed; HACS validation passed.
+- Failure diagnosis: the test incorrectly asserted that `20260119` must not occur anywhere in the iCalendar body. The valid January 18 all-day event has an exclusive `DTEND` of January 19. The corrected test now asserts that January 19 is not a `DTSTART`, the out-of-window lunch event is absent, and exactly three in-window events are present.
+- Exact-head CI for `a88a7968f1944c934747ebf908954f1a4af2bcb5` is pending; no passing result is claimed yet.
 
 ## Implemented capabilities
 
-See `PROJECT_SCOPE.md` and `README.md`. The repository currently documents six schools, breakfast/lunch selection, daily and 14-day menu sensors, calendars, school-specific menu-group sensors, polling, and a dashboard example/card.
+- Each school coordinator parses Breakfast and Lunch from one existing LINQ request per polling cycle.
+- Legacy configured-meal sensor data and existing configured-meal calendar unique IDs are preserved.
+- Six complementary meal calendars have been added, for 12 meal-specific calendars total.
+- Eighteen read-only iCalendar feeds are implemented: combined, breakfast-only, and lunch-only for each of six schools.
+- Feeds use stable school/meal/date UIDs, all-day events, RFC 5545 escaping and UTF-8-safe line folding, and a rolling 14-local-calendar-day window.
+- Eighteen independent bearer tokens are stored using Home Assistant private storage. The authenticated options flow displays links and can rotate all tokens.
+- Public feed requests require a configured HTTPS external URL. Unknown tokens return 404; feeds without an initial source snapshot return 503; stale last-known data is served with a stale-data response header.
+- README, changelog, architecture, roadmap, checklist, status, and development log describe the feature.
 
-## Existing automated coverage
+## Remaining validation and limitations
 
-The repository contains:
-- `tests/test_api.py`
-- `tests/test_calendar.py`
-- `tests/test_parser.py`
+- Exact-head CI must pass on the latest feature branch head.
+- Physical installation/update on the user's Home Assistant OS instance has not occurred in this work cycle.
+- Existing entity IDs and the 12 calendar entities still require physical HA verification.
+- Public HTTPS reachability and external access must be tested.
+- Google Calendar web subscription and Apple Calendar subscription must be tested using clients without Home Assistant access.
+- Menu correction behavior, stable UID updates, token rotation/revocation, and stale-data behavior require physical end-to-end validation.
+- External calendar providers control their own URL refresh cadence; updates may be delayed.
+- A live LINQ API payload was not independently verified during the earlier audit. CI fixtures do not establish live data completeness.
+- No version bump, merge, or release has occurred. Direct Google Calendar API synchronization remains deferred.
 
-The documented suite covers date parsing, meal filtering, menu de-duplication, menu-group normalization, school identifiers, request behavior, malformed responses, HTTP/connection failures, and calendar event behavior.
+## Next actions
 
-## Known limitations and unverified areas
-
-- A direct live LINQ API request could not be independently retrieved during the audit; this is an access limitation of the audit path, not evidence that LINQ is down.
-- The Hobbs Middle School `2nd Line` to `Second Line` normalization has regression coverage, but the current live Hobbs payload has not been independently confirmed in this audit.
-- Actual operation on the user's Home Assistant installation has not been re-verified in this session.
-- Recovery after a real LINQ outage, current menu freshness, all six schools' live data, and date rollover need installation-level validation.
-- Home Assistant compatibility beyond the dependencies and versions exercised by CI should be evaluated before adopting newer APIs.
-- The repository's custom Lovelace card is part of the product surface and should be audited alongside integration changes that affect entity attributes or names.
-
-## Active work
-
-**Design the 18 per-school shareable meal-calendar feeds and confirm the delivery architecture.**
-
-Working branch: `docs/project-governance-baseline`  
-Baseline parent: `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`
-
-This documentation pass is separate from feature implementation. New implementation proposals should first be recorded and evaluated in `IMPLEMENTATION_ROADMAP.md`.
-
-## Shareable calendar implementation — in progress
-
-- User approved native Shelley-managed iCalendar feeds as phase one; direct Google Calendar API synchronization is deferred.
-- Target: 18 read-only feeds (combined, breakfast-only, lunch-only for each of six schools).
-- Approved design: `CALENDAR_FEED_ARCHITECTURE.md`.
-- Feature branch: `feature/native-shareable-calendar-feeds`, based on the governance documentation branch head.
-- Runtime work is authorized but not yet complete. No release or physical Home Assistant validation has occurred.
-
-### Implementation gates
-
-1. Parse both meals from one existing LINQ request per school without changing legacy sensor data.
-2. Add six complementary calendar entities while preserving all existing entity unique IDs.
-3. Implement 18 token-isolated RFC 5545 feeds with 14-day rolling windows and authenticated link management.
-4. Add token rotation and safe external URL handling.
-5. Add unit/integration tests for parsing, entity compatibility, serialization, feed isolation, and token rotation.
-6. Pass exact-head CI, then complete physical Home Assistant and external calendar-client validation before release.
+1. Check exact-head CI for `a88a7968f1944c934747ebf908954f1a4af2bcb5`.
+2. If it fails, inspect the failed job and correct the underlying issue with tests and same-cycle documentation.
+3. After CI passes, arrange physical Home Assistant validation and external calendar-client tests.
+4. Do not merge either draft PR or publish a release without explicit user authorization.
