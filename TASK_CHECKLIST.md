@@ -12,7 +12,9 @@
 - [x] User removed the old Shelley High School iPhone Apple Calendar subscription and added the replacement feed.
 - [x] Physically validate grouped menu ordering/readability in iPhone Apple Calendar; plain-text content reads adequately.
 - [x] Record Apple Calendar client limitation: bold HTML headings are not rendered; do not promise bold formatting in this client.
-- [ ] If needed, physically test the remaining 17 feeds and verify menu-correction propagation through external calendar-provider refresh.
+- [ ] If useful, physically test the remaining 17 feeds; no other active subscribers were reported.
+- [ ] When a real menu correction naturally occurs, verify Home Assistant data, feed DESCRIPTION update with stable event UID, and eventual Apple Calendar refresh without a duplicate. Pending; do not modify live school menu data to force this test.
+- [x] Reconcile physical validation and client limitations in project documentation; latest feature HEAD `f7019209938936686d8bdbdc9977a45e0a125a92` passed exact-head workflow [52921360723](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52921360723).
 - [x] Keep PR #2 and PR #3 open, draft, and unmerged; no stable release or merge without separate authorization.
 
 
