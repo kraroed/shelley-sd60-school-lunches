@@ -85,7 +85,7 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [x] Verify the candidate manifest version and changelog; HACS validation passed.
 - [x] Pass required CI on exact candidate commit `3076b7ca5018a6a5c47757648dc3e05e838986a7` (workflow [52882446777](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52882446777)).
 - [x] Prepare corrected opt-in prerelease candidate `1.6.0b2` in manifest, changelog, README, status, checklist, and development log.
-- [ ] Pass exact-head CI on the final version-bumped `1.6.0b2` candidate commit.
+- [x] Pass exact-head CI on final version-bumped `1.6.0b2` candidate commit `9a7c15404bb138757ade3ba97e7d98a30030a22d` (workflow [52890509112](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890509112)); Python compilation, full pytest suite, and HACS validation passed.
 - [ ] Only after separate explicit user authorization, create the Git tag and publish GitHub prerelease `1.6.0b2` from the feature branch.
 - [ ] Enable prereleases for the repository in Home Assistant Marketplace and install the candidate.
 - [ ] Complete physical Home Assistant entity/calendar, HTTPS, Google/Apple subscription, stale-data, correction, and token-rotation checks.
