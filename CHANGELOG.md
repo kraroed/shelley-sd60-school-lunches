@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Add breakfast and lunch calendar entities for every school while preserving existing configured-meal entity IDs.
+- Parse both meals from each school's existing LINQ response, without additional polling requests.
+- Add 18 read-only token-protected iCalendar feeds (combined, breakfast-only, and lunch-only for each school), with a rolling 14-day window.
+- Add authenticated options-flow access to feed URLs and all-feed token rotation.
+- Add stable event UIDs and RFC 5545 serialization, escaping, and UTF-8-safe line folding.
+
+
 ## 1.5.3 - 2026-11-12
 
 - Validate the LINQ FamilyMenuSessions response before parsing it, with clearer handling of unexpected response shapes.
