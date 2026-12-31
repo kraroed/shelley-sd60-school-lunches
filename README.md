@@ -107,6 +107,8 @@ The feeds use the same six school coordinators as the sensors. Each school is qu
 
 ### Get the feed links
 
+The integration includes its English Home Assistant runtime translations under `custom_components/linq_shelley/translations/en.json`. These provide the visible options-flow menu labels and the feed-link description on custom installations.
+
 1. Open **Settings → Devices & services → Shelley SD60 School Lunches**.
 2. Choose **Configure**.
 3. Select **Show calendar feed links**.
