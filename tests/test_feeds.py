@@ -1,0 +1,130 @@
+from __future__ import annotations
+
+from datetime import date, datetime, timezone
+from types import SimpleNamespace
+
+from custom_components.linq_shelley.feeds import (
+    CalendarFeedManager,
+    escape_ical_text,
+    feed_id,
+    fold_ical_line,
+    serialize_calendar,
+)
+
+
+def _menus():
+    return {
+        "Breakfast": {
+            "2026-01-05": ["Pancakes, syrup", "Fresh fruit"],
+            "2026-01-18": ["Out of range"],
+        },
+        "Lunch": {
+            "2026-01-05": ["Pizza; cheese", "Salad"],
+            "2026-01-19": ["Outside rolling window"],
+        },
+    }
+
+
+def test_escape_ical_text_escapes_rfc5545_text_characters():
+    assert escape_ical_text("A\\B, C;D\r\nE") == "A\\\\B\\, C\\;D\\nE"
+
+
+def test_fold_ical_line_respects_utf8_octet_limit():
+    folded = fold_ical_line("SUMMARY:" + "🍎" * 40)
+    lines = folded.split("\r\n")
+
+    assert all(len(line.encode("utf-8")) <= 75 for line in lines)
+    assert all(line.startswith(" ") for line in lines[1:])
+    assert "".join(line[1:] if index else line for index, line in enumerate(lines)) == (
+        "SUMMARY:" + "🍎" * 40
+    )
+
+
+def test_combined_feed_contains_both_meals_and_school_metadata():
+    body = serialize_calendar(
+        "Dean Goodsell Combined Menu",
+        "dean_goodsell",
+        "Dean Goodsell Elementary",
+        "combined",
+        _menus(),
+        today=date(2026, 1, 5),
+        now=datetime(2026, 1, 5, 12, tzinfo=timezone.utc),
+    )
+
+    assert body.startswith("BEGIN:VCALENDAR\r\n")
+    assert body.endswith("END:VCALENDAR\r\n")
+    assert "SUMMARY:Breakfast: Pancakes\\, syrup" in body
+    assert "SUMMARY:Lunch: Pizza\\; cheese" in body
+    assert "LOCATION:Dean Goodsell Elementary" in body
+    assert "UID:dean_goodsell-breakfast-20260105@linq-shelley" in body
+    assert "UID:dean_goodsell-lunch-20260105@linq-shelley" in body
+    assert "20260119" not in body
+    assert body.count("BEGIN:VEVENT") == 2
+
+
+def test_breakfast_and_lunch_feeds_filter_independently():
+    breakfast = serialize_calendar(
+        "Breakfast",
+        "hobbs_middle",
+        "Hobbs Middle School",
+        "breakfast",
+        _menus(),
+        today=date(2026, 1, 5),
+    )
+    lunch = serialize_calendar(
+        "Lunch",
+        "hobbs_middle",
+        "Hobbs Middle School",
+        "lunch",
+        _menus(),
+        today=date(2026, 1, 5),
+    )
+
+    assert "SUMMARY:Breakfast:" in breakfast
+    assert "SUMMARY:Lunch:" not in breakfast
+    assert "SUMMARY:Lunch:" in lunch
+    assert "SUMMARY:Breakfast:" not in lunch
+
+
+def test_event_uid_is_stable_when_menu_text_changes():
+    first = serialize_calendar(
+        "Lunch",
+        "riverview",
+        "Riverview Elementary",
+        "lunch",
+        {"Lunch": {"2026-01-05": ["Pizza"]}},
+        today=date(2026, 1, 5),
+    )
+    corrected = serialize_calendar(
+        "Lunch",
+        "riverview",
+        "Riverview Elementary",
+        "lunch",
+        {"Lunch": {"2026-01-05": ["Tacos"]}},
+        today=date(2026, 1, 5),
+    )
+
+    uid = "UID:riverview-lunch-20260105@linq-shelley"
+    assert uid in first
+    assert uid in corrected
+    assert "SUMMARY:Lunch: Pizza" in first
+    assert "SUMMARY:Lunch: Tacos" in corrected
+
+
+def test_feed_manager_tokens_are_isolated_to_one_school_feed():
+    coordinator = SimpleNamespace(
+        data={"2026-01-05": ["Pancakes"]},
+        menus={"Breakfast": {"2026-01-05": ["Pancakes"]}, "Lunch": {}},
+        menu_groups_by_meal={},
+        meal="Lunch",
+        last_update_success=True,
+    )
+    manager = object.__new__(CalendarFeedManager)
+    manager.tokens = {feed_id("dean_goodsell", "breakfast"): "a-secret-token"}
+    manager.coordinators = {"dean_goodsell": coordinator}
+
+    rendered = manager.render("a-secret-token")
+
+    assert rendered is not None
+    assert "SUMMARY:Breakfast: Pancakes" in rendered[0]
+    assert manager.render("another-token") is None
