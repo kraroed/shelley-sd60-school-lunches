@@ -103,3 +103,15 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [x] Prepare copy-ready prerelease tag, title, and description; prerelease `1.6.0b2` is published and installed.
 
 The user explicitly authorized publication of prerelease `1.6.0b2`, and confirmed it is published and installed. Do not merge PR #2 or PR #3 or publish a stable release without separate explicit authorization.
+
+
+## 1.6.0b3 prerelease candidate preparation
+
+- [x] User authorized preparation of candidate 1.6.0b3 for review; publication remains separately gated.
+- [x] Update integration manifest version to 1.6.0b3.
+- [x] Promote grouped calendar-description changes into the 1.6.0b3 changelog section.
+- [x] Record candidate scope, prior exact-head CI evidence, and outstanding physical validation.
+- [ ] Pass Python compilation, full pytest suite, and HACS validation on the final exact candidate commit.
+- [ ] Obtain separate explicit user authorization before creating a tag or publishing a GitHub prerelease.
+- [ ] Install only after publication is separately authorized; physically verify grouped ordering and whether the calendar client renders bold headings.
+- [ ] Keep PR #2 and PR #3 open, draft, and unmerged; do not rotate or revoke feed tokens.
