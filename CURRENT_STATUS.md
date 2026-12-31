@@ -1,16 +1,19 @@
 # Current Status
 
-## Prepared prerelease candidate — 1.6.0b3 (2026-12-30)
+## Active work — transactional calendar-feed token rotation fix
 
-- User authorized preparation of a 1.6.0b3 candidate for review; this is not authorization to publish it.
-- Updated `custom_components/linq_shelley/manifest.json` to version `1.6.0b3` and promoted the grouped calendar-description change into the dedicated 1.6.0b3 changelog section.
-- Candidate includes ordered group headings and items, Shared Items last, preservation of ungrouped items, and best-effort bold HTML headings with standard plain-text fallback.
-- Previous implementation and documentation heads passed exact-head CI runs [52905218482](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52905218482) and [52907929590](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52907929590). The new version-bumped candidate still requires its own exact-head CI.
-- Installed Home Assistant remains on published prerelease `1.6.0b2`. Grouped-description rendering is not yet physically verified.
-- No tag or GitHub release has been created; PR #2 and PR #3 remain open, draft, and unmerged. No feed tokens or URLs were rotated, revoked, or disclosed.
+- Repository: `kraroed/shelley-sd60-school-lunches`; feature branch: `feature/native-shareable-calendar-feeds`.
+- PR #3 is open, draft, unmerged; PR #2 is also open, draft, unmerged. Both target `main`. No merge or stable release is authorized.
+- User has published and installed prerelease `1.6.0b3`.
+- User authorized rotation of all 18 feed links. The first attempt on 1.6.0b3 returned “Unknown error occurred” and displayed no replacement links. User privately compared the Shelley High School lunch token displayed by the integration with the existing iPhone subscription and confirmed they were identical. This confirms only that this one displayed token had not changed; it does not prove the state of all 18 tokens or storage.
+- Treat the exposed bearer token as compromised. Never reproduce it in chat, logs, docs, or links. Do not retry rotation on 1.6.0b3.
+- PR #3 adds persistence-before-activation rotation: save a complete new token dictionary before assigning it to the active in-memory tokens. A regression test simulates storage failure and asserts the existing tokens remain active.
+- Exact-head workflow [52916343994](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52916343994) passed on implementation commit `7694eac8a28faa1862b9a4eee7709e906a3d778d`: Python compilation, full pytest suite, and HACS validation all passed.
+- Prepared version-bumped candidate `1.6.0b4` in the manifest and changelog. It is not published. The candidate's exact-head CI is required before any publication; publication still requires separate explicit user authorization.
+- After a corrected prerelease is published and installed, guide the user one step at a time through the already-authorized all-18 rotation. A successful rotation invalidates every old URL and requires updating subscribers.
+- Physical verification of grouped menu ordering, Shared Items placement, and bold HTML rendering remains pending. Only one of the 18 feeds was previously opened over cellular data.
 
 _Last reconciled: 2026-12-31_
-
 
 
 ## Latest physical feed validation — 2026-12-30

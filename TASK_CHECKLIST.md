@@ -1,6 +1,18 @@
 # Task Checklist
 
-This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md`, `IMPLEMENTATION_ROADMAP.md`, and `DEVELOPMENT_LOG.md`.
+## Active — transactional feed-token rotation fix and 1.6.0b4 candidate
+
+- [x] Implement save-before-activation token rotation in `CalendarFeedManager.async_rotate_tokens`.
+- [x] Add regression test simulating persistent-storage failure and verifying existing active tokens remain unchanged.
+- [x] Update README and changelog with the security incident, authorized-but-failed 1.6.0b3 attempt, and no-retry instruction.
+- [x] Pass exact-head CI on implementation commit `7694eac8a28faa1862b9a4eee7709e906a3d778d`: workflow [52916343994](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52916343994), including Python compilation, full pytest suite, and HACS validation.
+- [x] Prepare manifest/changelog version `1.6.0b4` for review.
+- [ ] Pass exact-head CI on the final 1.6.0b4 candidate commit.
+- [ ] Obtain separate explicit authorization before publishing the 1.6.0b4 prerelease.
+- [ ] After publication and user installation, guide the already-authorized all-18 feed rotation one step at a time and verify success without exposing URLs or tokens.
+- [ ] Update subscribers after successful rotation; all old URLs will be invalidated.
+- [ ] Physically verify grouped ordering, Shared Items placement, and bold HTML rendering in the user's calendar client.
+- [ ] Keep PR #2 and PR #3 open, draft, and unmerged; do not publish a stable release without separate authorization.
 
 ## Project governance baseline
 

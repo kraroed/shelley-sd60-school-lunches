@@ -1,3 +1,13 @@
+## 2026-12-31 — Transactional token rotation fix validated; prepare 1.6.0b4
+
+- **Context:** The user authorized rotation of all 18 calendar-feed bearer links. The first attempt on installed 1.6.0b3 returned “Unknown error occurred” and no replacement links appeared. A private comparison found the currently displayed Shelley High School lunch token identical to the existing iPhone subscription token; this does not establish the state of all 18 feeds.
+- **Security:** Treat the exposed bearer token as compromised. Do not reproduce it. Do not retry rotation on 1.6.0b3.
+- **Implementation:** `async_rotate_tokens` now persists a separate complete replacement-token dictionary before assigning it to `self.tokens`. A storage exception therefore leaves the old in-memory token set active.
+- **Regression test:** Added `test_failed_token_rotation_keeps_existing_tokens_active`, using a failing store to assert the old tokens remain unchanged after save failure.
+- **Evidence:** Exact-head workflow [52916343994](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52916343994) passed on `7694eac8a28faa1862b9a4eee7709e906a3d778d`. Both Python compile/tests and HACS validation jobs completed successfully.
+- **Candidate:** Prepared manifest/changelog version 1.6.0b4 for review. It is not published; final candidate exact-head CI and separate explicit publication authorization remain required.
+- **Next:** Verify candidate CI; after user separately authorizes publication and installs the corrected prerelease, guide the already-authorized all-18 rotation. Update subscribers after rotation because all prior URLs will be invalidated.
+
 # Development Log
 
 ## 2026-12-30 — Prepare grouped-calendar prerelease candidate 1.6.0b3

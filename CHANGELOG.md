@@ -2,9 +2,15 @@
 
 ## Unreleased
 
+- No unreleased changes recorded.
+
+## 1.6.0b4 - 2026-12-31 (prepared prerelease candidate; not published)
+
 - Make all-feed token rotation transactional: persist the complete replacement token set before switching the active in-memory tokens, so a storage failure does not revoke currently active links.
 - Add a regression test proving that a failed token save leaves the existing active tokens unchanged.
 - Document the authorized but inconclusive 1.6.0b3 rotation attempt and the private comparison showing the Shelley High School lunch token remained identical to the existing iPhone subscription. The exposed token remains compromised; do not retry on 1.6.0b3.
+
+**Validation:** The implementation and failure regression test passed exact-head workflow [52916343994](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52916343994) on commit `7694eac8a28faa1862b9a4eee7709e906a3d778d`; Python compilation, the full pytest suite, and HACS validation all passed. The 1.6.0b4 version-bumped candidate requires its own exact-head CI before publication. This candidate is not published; obtain separate explicit authorization before creating a tag or GitHub prerelease. User has 1.6.0b3 installed. Do not retry rotation until the corrected prerelease is installed.
 
 ## 1.6.0b3 - 2026-12-30 (published prerelease)
 
