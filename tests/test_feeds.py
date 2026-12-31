@@ -135,8 +135,8 @@ def test_grouped_menu_choices_precede_items_and_include_bold_html_alternative():
         today=date(2026, 1, 5),
     )
 
-    unfolded = body.replace("\\r\\n ", "")
-    description = unfolded.split("DESCRIPTION:", 1)[1].split("\\r\\n", 1)[0]
+    unfolded = body.replace("\r\n ", "")
+    description = unfolded.split("DESCRIPTION:", 1)[1].split("\r\n", 1)[0]
     assert description.startswith("Main Menu:\\n• Russet Super Nachos")
     assert description.index("Main Menu:") < description.index("Hot n Ready:")
     assert description.index("Hot n Ready:") < description.index("Grab N Go:")
