@@ -60,7 +60,10 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [x] Add parser, calendar, feed, token, and serialization regression tests.
 - [x] Diagnose and correct the initial CI test's exclusive all-day DTEND boundary assertion.
 - [x] Pass exact-head compile, full pytest, and HACS validation on latest feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`.
-- [ ] Complete physical Home Assistant install/update and external HTTPS tests.
+- [x] Diagnose blank Configure menu labels and missing feed-link description: custom integration lacked required `translations/en.json`.
+- [x] Add runtime English translations and a regression test that keeps `translations/en.json` synchronized with `strings.json`.
+- [ ] Pass exact-head CI for the translation fix and parity test.
+- [ ] After an authorized corrected prerelease is installed, retest the iPhone options flow and confirm all 18 feed links appear; do not rotate tokens during this display test.
 - [ ] Validate subscription and menu correction behavior in Google Calendar and Apple Calendar.
 - [x] Update README, unreleased changelog, roadmap, architecture, and task documentation.
 
