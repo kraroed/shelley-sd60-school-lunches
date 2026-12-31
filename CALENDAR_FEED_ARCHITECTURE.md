@@ -4,7 +4,7 @@ Status: Approved for phase-one implementation on 2026-12-30.
 
 ## User-visible result
 
-The integration will expose 18 independently subscribable read-only iCalendar feeds:
+The integration exposes 18 independently subscribable read-only iCalendar feeds:
 
 - Six combined feeds (breakfast and lunch) — one per school.
 - Six breakfast-only feeds — one per school.
@@ -32,22 +32,22 @@ No extra LINQ requests are introduced by the feed endpoint or by calendar subscr
 - Support rotating all feed tokens through the integration options flow; old URLs stop working after rotation.
 - Never expose Home Assistant access tokens or other credentials.
 - Display feed links only in an authenticated administrator-facing options-flow screen, not as sensor attributes or recorder-persisted states.
-- Use `hass.config.external_url` when configured. The endpoint returns HTTP 503 unless a HTTPS external URL is configured. If no external HTTPS URL is configured, the options flow shows relative feed paths and explains that external HTTPS reachability must be configured before sharing.
+- Use `hass.config.external_url` when configured. The endpoint returns HTTP 503 unless an HTTPS external URL is configured. If no external HTTPS URL is configured, the options flow shows relative feed paths and explains that external HTTPS reachability must be configured before sharing.
 
-The feed is intended for public school-menu information. Nevertheless, bearer URLs are secrets: anyone who receives one can read that feed. HTTPS is required when sharing outside the local network.
+The feed is intended for public school-menu information. Nevertheless, bearer URLs are secrets: anyone who receives one can read that feed. HTTPS is required when sharing outside the local network. A configured HTTPS URL alone does not prove that the host is publicly reachable; external reachability is a physical acceptance test.
 
 ## iCalendar serialization
 
 - Emit RFC 5545 `VCALENDAR` and all-day `VEVENT` entries.
 - Use stable event UIDs derived from school ID, meal, and menu date. The UID remains unchanged when menu text is corrected.
-- Set `DTSTAMP` and `LAST-MODIFIED` from the last successful source update that actually changed parsed menu content, not from every feed request. This keeps ETags stable between unchanged polling cycles and gives subscribers a meaningful revision timestamp.
+- Set `DTSTAMP` and `LAST-MODIFIED` from the last successful source update that actually changed parsed menu content, not from every feed request. This keeps event revision metadata stable between unchanged polling cycles and gives subscribers a meaningful revision timestamp.
 - Combined feeds include breakfast and lunch events; filtered feeds include only the selected meal.
 - Include the school name in the location and a clear meal label in the summary.
 - Include all available menu items in the description.
 - Escape backslashes, commas, semicolons, and line breaks; fold content lines at the RFC 5545 octet limit without splitting UTF-8 characters.
-- Set `DTSTAMP` at generation time and `DTEND;VALUE=DATE` to the exclusive next date.
+- Set `DTSTART;VALUE=DATE` to the menu date and `DTEND;VALUE=DATE` to the exclusive next date, as required for all-day events.
 - Return `Content-Type: text/calendar; charset=utf-8` and a short cache lifetime.
-- Empty/missing menu data must not be represented as an invented menu event. The endpoint must not turn a LINQ failure into a new empty snapshot; it serves the coordinator's last known data only while Home Assistant retains that snapshot.
+- Empty/missing menu data must not be represented as an invented menu event. The endpoint must not turn a LINQ failure into a new empty snapshot; it serves the coordinator's last known data only while Home Assistant retains that snapshot and marks stale data in a response header.
 
 ## Compatibility
 
@@ -58,7 +58,7 @@ The feed is intended for public school-menu information. Nevertheless, bearer UR
 - Do not change existing menu group sensor behavior.
 - No new external Python dependency is required.
 
-## Testing gates
+## Automated testing gates
 
 Automated tests must cover:
 
@@ -73,7 +73,7 @@ Automated tests must cover:
 - Rolling 14-day window, missing days, empty menus, and last-known-data behavior.
 - Options-flow display and token rotation.
 
-Physical Home Assistant acceptance remains required before release:
+## Physical Home Assistant acceptance required before release
 
 - Install/update the integration on the user's Home Assistant instance.
 - Confirm existing entities remain and six complementary calendars appear.
@@ -82,6 +82,7 @@ Physical Home Assistant acceptance remains required before release:
 - Subscribe to at least one feed in Google Calendar and Apple Calendar using clients/accounts without Home Assistant access.
 - Confirm a later menu correction updates the existing event and does not duplicate it.
 - Confirm token rotation revokes the old URL.
+- Verify stale data is served and clearly marked after a temporary LINQ failure.
 
 ## Explicitly deferred
 
