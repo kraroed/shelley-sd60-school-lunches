@@ -1,5 +1,19 @@
 # Development Log
 
+## 2026-12-30 — Prepare opt-in calendar-feed prerelease candidate
+
+- User explicitly authorized preparing and publishing prerelease `1.6.0b1` so the calendar-feed feature can be installed through Home Assistant Marketplace.
+- Confirmed the installed Home Assistant integration baseline is `1.5.3`; user also confirmed a full Home Assistant backup has completed.
+- Refreshed live GitHub state: PR #3 remains open, draft, and unmerged on `feature/native-shareable-calendar-feeds`; PR #2 remains open, draft, and unmerged on `docs/project-governance-baseline`.
+- Confirmed the feature branch manifest still declared `1.5.3`; updated it to `1.6.0b1`.
+- Promoted the implemented calendar-feed entries from the Unreleased changelog section into a dedicated `1.6.0b1` prerelease section, clearly noting that physical HA and external calendar-client validation remain outstanding.
+- Updated `CURRENT_STATUS.md` to distinguish the stable installed baseline, prerelease candidate, previous passing CI, and pending exact-head validation.
+- Prerelease candidate commit after manifest and changelog updates: `165cd0b385774f9257a0b06aafa568e3c99c28a8`; status documentation was subsequently reconciled in commit `1a5c31b67f3760b1cac898f556066eb14903c90f`.
+- Previous exact-head CI [52880065975](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52880065975) passed on the prior feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`; this does not validate the version/documentation changes.
+- **Release gate:** run and confirm CI on the final exact candidate commit before creating the GitHub prerelease/tag.
+- No tag or GitHub release has been published yet. Both PRs remain open, draft, and unmerged.
+- Physical HA installation, public HTTPS reachability, Google/Apple subscriptions, event correction, stale-data, and token-revocation validation remain outstanding.
+
 ## 2026-12-30 — Latest feature head passes all automated CI gates
 
 - Refreshed live GitHub state for draft PR #2 and draft PR #3. Both remain open, draft, unmerged, and mergeable; PR #3 still targets `main`.
@@ -54,7 +68,6 @@
 - Inspected the existing integration implementation. Config flow selected one meal and used the district ID as a unique config-entry ID, so a second breakfast/lunch config entry was not supported. Each entry created six school calendar entities for its selected meal.
 - LINQ client response was parsed into a selected meal by the coordinator. Investigate parsing both meal types from one response, retaining existing sensor data and calendar unique IDs and avoiding duplicate network requests.
 - No live LINQ response was independently verified during this architecture audit.
-- **Next step at that checkpoint:** confirm delivery-method scope, then design source calendars, feed configuration, security, and compatibility migration before runtime changes.
 
 This log records meaningful implementation, research, validation, and project-management events. Newest entries go first.
 
@@ -64,7 +77,6 @@ This log records meaningful implementation, research, validation, and project-ma
 - Confirmed default branch `main` at `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`.
 - Confirmed integration version `1.5.3` and domain `linq_shelley`.
 - Reviewed README, changelog, manifest, API client, coordinator, sensor/calendar/config-flow implementation, CI workflow, and test inventory.
-- Confirmed no open issues or pull requests at audit time.
 - Confirmed exact-HEAD CI run `43380365006` passed both Python compile/tests and HACS validation.
 - Recorded limits: no independent live LINQ response retrieval and no physical Home Assistant verification during that audit.
 - Started documentation governance work on branch `docs/project-governance-baseline`.
