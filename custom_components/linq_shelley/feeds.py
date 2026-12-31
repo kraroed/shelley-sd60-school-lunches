@@ -187,6 +187,8 @@ class CalendarFeedManager:
 
     def render(self, token: str) -> tuple[str, bool] | None:
         """Return the iCalendar body and stale-data flag for a valid token."""
+        if not token.isascii():
+            return None
         matched_feed = next(
             (key for key, known_token in self.tokens.items() if secrets.compare_digest(token, known_token)),
             None,
