@@ -139,7 +139,9 @@ class CalendarFeedManager:
 
     async def async_load(self) -> None:
         """Load tokens and create any missing feed tokens."""
-        stored = await self.store.async_load() or {}
+        stored = await self.store.async_load()
+        if not isinstance(stored, dict):
+            stored = {}
         tokens = stored.get("tokens", {})
         if not isinstance(tokens, dict):
             tokens = {}
