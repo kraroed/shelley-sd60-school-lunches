@@ -2,13 +2,13 @@
 
 ## Unreleased
 
-## 1.6.0b3 - 2026-12-30 (prepared opt-in prerelease candidate; not published)
+## 1.6.0b3 - 2026-12-30 (published prerelease)
 
 - Improve grouped menu descriptions in shareable calendar feeds: list Main Menu, Hot n Ready, Grab N Go, and Second Line choices before their items; keep Shared Items last; retain ungrouped source items under Other Items.
 - Add a best-effort HTML `X-ALT-DESC` with bold group headings for supporting calendar clients while preserving the standard plain-text `DESCRIPTION` fallback.
 - Preserve the existing 18 feed URLs and tokens; this change does not rotate or revoke them.
 
-**Validation:** The grouped-description implementation and documentation-updated PR head passed exact-head CI runs [52905218482](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52905218482) and [52907929590](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52907929590), respectively. The version-bumped 1.6.0b3 candidate commit must pass its own exact-head Python compilation, full pytest suite, and HACS validation before it can be considered ready. Physical rendering of grouped descriptions and bold headings in the user's calendar client remains unverified. This candidate is prepared for review only; no tag or GitHub release has been created.
+**Validation:** The published tag and release target commit `3cc03ce2ce1467b7ffa8b6226e65124d10685a9f`; exact-head workflow [52908395761](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52908395761) passed HACS validation, Python compilation, and the full pytest suite. The user has installed 1.6.0b3 in Home Assistant and restarted. The existing Shelley High School iPhone Calendar subscription has not visibly refreshed after a calendar-list pull-down refresh; it is not listed in the iPhone's **Settings → Apps → Calendar → Calendar Accounts** view. The cause and refresh schedule remain undetermined. Physical verification of grouped ordering, Shared Items placement, and bold-heading rendering is still pending. No feed URLs were shared and no tokens were rotated.
 
 ## 1.6.0b2 - 2026-12-30 (opt-in prerelease candidate)
 
