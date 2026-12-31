@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Format grouped menu choices first in calendar feed descriptions, keep Shared Items last, preserve ungrouped items, and add a best-effort HTML alternative with bold headings for supporting calendar clients.
+
 ## 1.6.0b2 - 2026-12-30 (opt-in prerelease candidate)
 
 - Correct Home Assistant custom-integration runtime translations by including `translations/en.json`, restoring Configure menu labels and the feed-link description on affected custom installations.
