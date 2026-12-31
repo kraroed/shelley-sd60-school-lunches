@@ -48,6 +48,7 @@ async def test_coordinator_parses_both_meals_from_one_request():
     legacy_data = await coordinator._async_update_data()
 
     assert coordinator.client.calls == 1
+    assert coordinator.last_successful_update is not None
     assert coordinator.menus == {
         "Breakfast": {"2026-01-05": ["Pancakes"]},
         "Lunch": {"2026-01-05": ["Pizza"]},
