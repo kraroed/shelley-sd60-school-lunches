@@ -1,16 +1,17 @@
 # Current Status
 
-## Active status — 1.6.0b4 published; feed rotation and Apple Calendar replacement validated
+## Active status — 1.6.0b4 installed; feed rotation and Apple Calendar replacement validated
 
-- Repository: `kraroed/shelley-sd60-school-lunches`; feature branch: `feature/native-shareable-calendar-feeds`.
-- Published prerelease `1.6.0b4` is installed in Home Assistant and the user restarted Home Assistant.
-- Release `1.6.0b4` is published as a prerelease, targets temporary branch `release/1.6.0b4`, and points to exact candidate commit `ffece4a63cfa7f06778d15230783fecf80bd50e1`. Exact-head workflow [52916833862](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52916833862) passed Python compilation, the full pytest suite, and HACS validation.
-- User submitted the authorized all-18 feed rotation in 1.6.0b4; Home Assistant returned to the feed-link page and displayed all 18 feeds. Treat all pre-rotation URLs as revoked. The old URLs were not independently probed for negative responses.
-- User confirmed Shelley High School was the only active subscription. They removed the old Shelley High School subscription from iPhone Apple Calendar and successfully added the newly copied replacement feed.
-- Physical Apple Calendar validation: the menu is listed in the intended grouped order and reads adequately. Bold HTML headings are not rendered by Apple Calendar; the plain-text DESCRIPTION fallback is clear and acceptable.
+- Repository: `kraroed/shelley-sd60-school-lunches`; active feature branch: `feature/native-shareable-calendar-feeds`, HEAD `f7019209938936686d8bdbdc9977a45e0a125a92`.
+- Latest exact-head workflow [52921360723](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52921360723) completed successfully on that HEAD: Python compilation/full pytest and HACS validation both passed.
+- Published prerelease `1.6.0b4` is installed in Home Assistant. Release target is `release/1.6.0b4`, which points to exact candidate commit `ffece4a63cfa7f06778d15230783fecf80bd50e1`; its exact-head workflow [52916833862](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52916833862) passed.
+- User submitted the authorized all-18 feed rotation in 1.6.0b4; Home Assistant returned to the feed-link page and displayed all 18 replacement feeds. Treat all pre-rotation URLs as revoked. The old URLs were not independently probed for negative responses.
+- User confirmed Shelley High School was the only active subscription. They removed the old subscription from iPhone Apple Calendar and successfully added the replacement feed.
+- Physical Apple Calendar validation: the menu appears in the intended grouped order and reads adequately. Apple Calendar does not render the optional bold HTML headings; the plain-text DESCRIPTION fallback is clear and acceptable.
+- Menu-correction propagation through Home Assistant and the external calendar-provider refresh cycle is **pending a natural correction**. No suitable upcoming correction is known. Do not alter live school menu data to manufacture a test.
+- Testing the other 17 feed variants remains optional and has not been performed; the user reported no other active subscribers.
 - The previously exposed bearer URL remains a security incident; never reproduce it in chat, logs, docs, or links. No feed URLs or tokens are recorded here.
-- PR #3 remains open, draft, unmerged, targeting `main`; PR #2 remains open, draft, unmerged, targeting `main`. No merge or stable release is authorized.
-- Remaining physical checks: validate the remaining 17 feeds only if useful; confirm calendar-provider menu-correction refresh behavior. No subscriber replacement is currently outstanding based on the user's report that Shelley High School was the only active subscription and has now been replaced.
+- PR #2 and PR #3 remain open, draft, unmerged, targeting `main`. No merge or stable release is authorized.
 
 _Last reconciled: 2026-12-31_
 
