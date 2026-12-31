@@ -107,7 +107,7 @@ The feeds use the same six school coordinators as the sensors. Each school is qu
 
 ### Get the feed links
 
-The integration includes its English Home Assistant runtime translations under `custom_components/linq_shelley/translations/en.json`. These provide the visible options-flow menu labels and the feed-link description on custom installations. A regression test checks that this runtime file stays synchronized with `strings.json`; the corrected packaging is included in the prepared `1.6.0b2` opt-in prerelease candidate.
+The integration includes its English Home Assistant runtime translations under `custom_components/linq_shelley/translations/en.json`. These provide the visible options-flow menu labels and the feed-link description on custom installations. A regression test checks that this runtime file stays synchronized with `strings.json`; the corrected packaging was published in prerelease `1.6.0b2` and was physically verified by the user.
 
 1. Open **Settings → Devices & services → Shelley SD60 School Lunches**.
 2. Choose **Configure**.
@@ -129,6 +129,10 @@ The iCalendar URLs can be subscribed to by calendar clients that support iCalend
 Each feed contains the next 14 local calendar days for which LINQ menu data is available. The integration refreshes its source data according to the configured polling interval. Calendar providers decide when they re-fetch subscribed URLs, so changes may take additional time to appear in an external calendar. The integration does not write to Google accounts or require Google OAuth.
 
 Each event has a stable UID based on school, meal, and date, so a menu correction retains the same event identity when a calendar provider refreshes the feed.
+
+### Menu choices in calendar descriptions
+
+For schools with LINQ menu groups, the plain-text event description lists menu choices first in a predictable order: Main Menu, Hot n Ready, Grab N Go, Second Line (when present), and Shared Items last. Items are listed beneath their group, and any ungrouped source items are retained under Other Items. Feeds also include a best-effort HTML `X-ALT-DESC` with bold group headings for calendar clients that support that extension; the standard plain-text `DESCRIPTION` remains available as a fallback. Calendar apps vary in their support for rich descriptions, so bold headings are not guaranteed in every client.
 
 ## LINQ configuration
 
