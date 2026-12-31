@@ -1,5 +1,16 @@
 # Development Log
 
+## 2026-12-30 — Approved native shareable calendar feeds
+
+- User approved native Shelley-managed iCalendar feeds as phase one; direct Google Calendar API synchronization is deferred.
+- Confirmed 18 feeds: combined breakfast/lunch, breakfast-only, and lunch-only for each of six schools.
+- Added `CALENDAR_FEED_ARCHITECTURE.md` with the endpoint security model, persistent per-feed bearer tokens, authenticated link display and rotation, external HTTPS requirements, RFC 5545 serialization, compatibility constraints, and acceptance gates.
+- Updated the roadmap and status to reflect implementation authorization.
+- Feature branch: `feature/native-shareable-calendar-feeds`, based on the governance documentation branch.
+- Exact-head CI for preceding governance documentation head `ee2c504877b0c23de98c947f45efc5408f617f0e` passed both HACS validation and Python compile/tests. This does not validate the new feature branch commits.
+- No runtime code has changed yet. Next: implement dual-meal coordinator data, complementary calendar entities, feed endpoint, options-flow link display/rotation, and tests.
+
+
 ## 2026-12-30 — Shareable calendar requirements and architecture investigation
 
 - User confirmed 18 school-specific feeds: combined breakfast/lunch, breakfast-only, and lunch-only for each of the six schools.
