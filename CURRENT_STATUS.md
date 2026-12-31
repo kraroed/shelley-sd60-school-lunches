@@ -8,11 +8,11 @@ _Last reconciled: 2026-12-30_
 - Default branch: `main`
 - Baseline `main` HEAD: `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`
 - Integration domain: `linq_shelley`
-- Integration version in manifest: `1.5.3`
+- Stable installed baseline: `1.5.3`
+- Prerelease candidate manifest version: `1.6.0b1`
 - Baseline exact-head CI run [43380365006](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/43380365006) passed Python compile/tests and HACS validation.
-- Governance branch exact-head CI run [52871649348](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52871649348) passed both jobs.
-- Open issues: none returned by the latest repository search.
-- Draft PR #2 and draft PR #3 are open and unmerged.
+- Open issues: two issues are present; neither blocks the approved calendar-feed prerelease work.
+- Draft PR #2 and draft PR #3 remain open and unmerged.
 
 ## Active work — native shareable calendar feeds
 
@@ -20,14 +20,10 @@ _Last reconciled: 2026-12-30_
 - Feature branch: `feature/native-shareable-calendar-feeds`.
 - Feature PR: [#3 — Add native shareable school meal calendar feeds](https://github.com/kraroed/shelley-sd60-school-lunches/pull/3), open, draft, unmerged, targeting `main`.
 - Governance PR: [#2 — Add project governance and continuity documentation](https://github.com/kraroed/shelley-sd60-school-lunches/pull/2), open, draft, unmerged.
-- Latest feature head: `659ed95f3966f07f20f974aca1692fa80eb19d06`.
-- Latest exact-head workflow [52879688208](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879688208) completed successfully on that head:
-  - Python compilation: passed.
-  - Full pytest suite: passed.
-  - HACS validation: passed.
-- The corrected date-boundary test verifies that an in-window January 18 all-day event may correctly have an exclusive January 19 `DTEND`, while January 19 is not included as an event `DTSTART` and the out-of-window lunch is excluded.
-- Earlier exact-head workflow [52879257585](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879257585) also passed all jobs on code/test commit `993c2b479dbc741ba5b5ae368c7d24b0379e7118`.
-- The latest-head run confirms the subsequent documentation-only commits as well; no runtime code or tests changed after the passing code/test commit.
+- Prerelease candidate: `1.6.0b1`; manifest and changelog have been updated for opt-in testing.
+- Candidate branch head after version/changelog updates: `165cd0b385774f9257a0b06aafa568e3c99c28a8`.
+- Exact-head CI for the prerelease candidate is pending; previous exact-head workflow [52880065975](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52880065975) passed Python compilation/tests and HACS validation on the prior feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`.
+- Earlier exact-head workflow [52879688208](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879688208) passed all jobs on `659ed95f3966f07f20f974aca1692fa80eb19d06`.
 
 ## Implemented capabilities
 
@@ -38,21 +34,23 @@ _Last reconciled: 2026-12-30_
 - Feeds use stable school/meal/date UIDs, all-day events, RFC 5545 escaping and UTF-8-safe line folding, and a rolling 14-local-calendar-day window.
 - Eighteen independent bearer tokens are stored using Home Assistant private storage. The authenticated options flow displays links and can rotate all tokens.
 - Public feed requests require a configured HTTPS external URL. Unknown tokens return 404; feeds without an initial source snapshot return 503; stale last-known data is served with a stale-data response header.
-- README, changelog, architecture, roadmap, checklist, status, and development log describe the feature.
 
 ## Remaining validation and limitations
 
-- Physical installation/update on the user's Home Assistant OS instance has not occurred in this work cycle.
+- Exact-head CI for `1.6.0b1` must pass before tagging/publishing.
+- Physical installation/update on the user's Home Assistant OS instance has not occurred.
 - Existing entity IDs and the 12 calendar entities still require physical HA verification.
 - Public HTTPS reachability and external access must be tested.
 - Google Calendar web subscription and Apple Calendar subscription must be tested using clients without Home Assistant access.
 - Menu correction behavior, stable UID updates, token rotation/revocation, and stale-data behavior require physical end-to-end validation.
 - External calendar providers control their own URL refresh cadence; updates may be delayed.
 - A live LINQ API payload was not independently verified during the earlier audit. CI fixtures do not establish live data completeness.
-- No version bump, merge, or release has occurred. Direct Google Calendar API synchronization remains deferred.
+- This is an opt-in prerelease candidate, not a stable release. Direct Google Calendar API synchronization remains deferred.
 
 ## Next actions
 
-1. Arrange physical Home Assistant installation/update and validate existing entities plus all 12 calendars.
-2. Verify public HTTPS access, Google Calendar and Apple Calendar subscriptions, menu correction propagation, stale-data behavior, and token revocation.
-3. Do not merge either draft PR or publish a release without explicit user authorization.
+1. Confirm exact-head CI on the prerelease candidate.
+2. Publish GitHub prerelease `1.6.0b1` from the feature branch only after CI passes.
+3. Install through Home Assistant Marketplace with prereleases enabled and validate existing entities plus all 12 calendars.
+4. Verify public HTTPS access, Google Calendar and Apple Calendar subscriptions, menu correction propagation, stale-data behavior, and token revocation.
+5. Do not merge either draft PR or publish a stable release without explicit user authorization.
