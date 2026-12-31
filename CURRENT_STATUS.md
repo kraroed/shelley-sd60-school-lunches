@@ -9,7 +9,7 @@ _Last reconciled: 2026-12-30_
 - Baseline `main` HEAD: `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`
 - Integration domain: `linq_shelley`
 - Integration version in manifest: `1.5.3`
-- Existing baseline exact-head CI run [43380365006](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/43380365006) passed Python compile/tests and HACS validation.
+- Baseline exact-head CI run [43380365006](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/43380365006) passed Python compile/tests and HACS validation.
 - Governance branch exact-head CI run [52871649348](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52871649348) passed both jobs.
 - Open issues: none returned by the latest repository search.
 - Draft PR #2 and draft PR #3 are open and unmerged.
@@ -20,11 +20,14 @@ _Last reconciled: 2026-12-30_
 - Feature branch: `feature/native-shareable-calendar-feeds`.
 - Feature PR: [#3 — Add native shareable school meal calendar feeds](https://github.com/kraroed/shelley-sd60-school-lunches/pull/3), open, draft, unmerged, targeting `main`.
 - Governance PR: [#2 — Add project governance and continuity documentation](https://github.com/kraroed/shelley-sd60-school-lunches/pull/2), open, draft, unmerged.
-- Feature commit under test: `a88a7968f1944c934747ebf908954f1a4af2bcb5`, correcting the rolling-window test assertion after the prior CI run.
-- Previous feature head: `0e49783fd69f9294a0d13e458d0ebd9f47913275`.
-- Previous exact-head workflow [52878702067](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52878702067) completed with failure: Python compile passed, 41 tests passed, one test failed; HACS validation passed.
-- Failure diagnosis: the test incorrectly asserted that `20260119` must not occur anywhere in the iCalendar body. The valid January 18 all-day event has an exclusive `DTEND` of January 19. The corrected test now asserts that January 19 is not a `DTSTART`, the out-of-window lunch event is absent, and exactly three in-window events are present.
-- Exact-head CI for `a88a7968f1944c934747ebf908954f1a4af2bcb5` is pending; no passing result is claimed yet.
+- Last feature code/test commit validated: `993c2b479dbc741ba5b5ae368c7d24b0379e7118`.
+- Exact-head workflow [52879257585](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879257585) completed successfully on that commit:
+  - Python compilation: passed.
+  - Full pytest suite: passed.
+  - HACS validation: passed.
+- The corrected date-boundary test verifies that an in-window January 18 all-day event may correctly have an exclusive January 19 `DTEND`, while January 19 is not included as an event `DTSTART` and the out-of-window lunch is excluded.
+- Subsequent commits `d9c5704407188888d890d0652a504c8788de6d92`, `d73d5c4f9c745be7f8fd14e8e262aca08f52ecae`, and `ac466b0beba0512ad37eb22a7732e752f3a9f07c` contain documentation-only reconciliation. No runtime code or tests changed after the passing CI commit.
+- Exact-head CI for the later documentation-only branch head has not yet been reported; the implementation and tests are validated on the preceding code/test commit.
 
 ## Implemented capabilities
 
@@ -39,7 +42,7 @@ _Last reconciled: 2026-12-30_
 
 ## Remaining validation and limitations
 
-- Exact-head CI must pass on the latest feature branch head.
+- Exact-head CI for the latest documentation-only branch head has not yet been confirmed; no runtime or test code changed after the passing CI commit above.
 - Physical installation/update on the user's Home Assistant OS instance has not occurred in this work cycle.
 - Existing entity IDs and the 12 calendar entities still require physical HA verification.
 - Public HTTPS reachability and external access must be tested.
@@ -51,7 +54,7 @@ _Last reconciled: 2026-12-30_
 
 ## Next actions
 
-1. Check exact-head CI for `a88a7968f1944c934747ebf908954f1a4af2bcb5`.
-2. If it fails, inspect the failed job and correct the underlying issue with tests and same-cycle documentation.
-3. After CI passes, arrange physical Home Assistant validation and external calendar-client tests.
+1. Confirm whether GitHub Actions ran on the documentation-only commits after `993c2b479dbc741ba5b5ae368c7d24b0379e7118`; if not, treat the passing code/test commit as the current automated validation evidence.
+2. Arrange physical Home Assistant installation/update and validate existing entities plus all 12 calendars.
+3. Verify public HTTPS access, Google Calendar and Apple Calendar subscriptions, menu correction propagation, stale-data behavior, and token revocation.
 4. Do not merge either draft PR or publish a release without explicit user authorization.
