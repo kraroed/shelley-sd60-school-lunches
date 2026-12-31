@@ -11,6 +11,9 @@ from custom_components.linq_shelley.calendar import LinqMenuCalendar
 @pytest.mark.asyncio
 async def test_calendar_returns_all_day_events_only_for_days_with_menu():
     calendar = object.__new__(LinqMenuCalendar)
+    calendar._meal = "Lunch"
+    calendar._school_id = "shelley_high"
+    calendar._school_name = "Shelley High School"
     calendar.coordinator = SimpleNamespace(
         data={
             "2026-10-26": ["Pizza", "Fruit"],
@@ -40,6 +43,9 @@ async def test_calendar_returns_all_day_events_only_for_days_with_menu():
 @pytest.mark.asyncio
 async def test_calendar_respects_exclusive_end_date():
     calendar = object.__new__(LinqMenuCalendar)
+    calendar._meal = "Lunch"
+    calendar._school_id = "hobbs_middle"
+    calendar._school_name = "Hobbs Middle School"
     calendar.coordinator = SimpleNamespace(
         data={"2026-10-26": ["Pizza"], "2026-10-27": ["Tacos"]},
         school_name="Hobbs Middle School",
