@@ -79,11 +79,11 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [x] Obtain explicit user authorization for an opt-in prerelease.
 - [x] Update manifest version to `1.6.0b1` and document prerelease scope in the changelog.
 - [x] Reconcile status and development log for prerelease preparation.
-- [ ] Verify README, manifest, HACS metadata, and release package for the candidate.
-- [ ] Pass required CI on the final exact prerelease commit.
+- [x] Verify the candidate manifest version and changelog; HACS validation passed.
+- [x] Pass required CI on exact candidate commit `3076b7ca5018a6a5c47757648dc3e05e838986a7` (workflow [52882446777](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52882446777)).
 - [ ] Create the Git tag and publish GitHub prerelease `1.6.0b1` from the feature branch.
 - [ ] Enable prereleases for the repository in Home Assistant Marketplace and install the candidate.
 - [ ] Complete physical Home Assistant entity/calendar, HTTPS, Google/Apple subscription, stale-data, correction, and token-rotation checks.
-- [ ] Prepare and publish final user-facing release notes and migration notes, if any.
+- [x] Prepare copy-ready prerelease tag, title, and description; publication remains pending.
 
 The user explicitly authorized prerelease `1.6.0b1` only. Do not merge PR #2 or PR #3 or publish a stable release without separate explicit authorization.

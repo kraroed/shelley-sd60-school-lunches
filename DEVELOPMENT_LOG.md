@@ -1,5 +1,15 @@
 # Development Log
 
+## 2026-12-30 — Exact-head prerelease validation passed
+
+- Exact prerelease candidate commit `3076b7ca5018a6a5c47757648dc3e05e838986a7` passed workflow [52882446777](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52882446777).
+- Python compilation and the full pytest suite passed.
+- HACS validation passed.
+- Verified the manifest declares `1.6.0b1` and the changelog contains the dedicated prerelease notes.
+- PR #3 remains open, draft, unmerged, and targets `main`; PR #2 remains open, draft, and unmerged.
+- The automated gate is cleared for an opt-in prerelease. Physical Home Assistant installation, external HTTPS access, and Google/Apple subscription behavior remain untested.
+- A GitHub release/tag has not been published. Prepare the release using tag `1.6.0b1`, target branch `feature/native-shareable-calendar-feeds`, and mark it as a prerelease. Stable release and PR merges remain unauthorized.
+
 ## 2026-12-30 — Prepare opt-in calendar-feed prerelease candidate
 
 - User explicitly authorized preparing and publishing prerelease `1.6.0b1` so the calendar-feed feature can be installed through Home Assistant Marketplace.
