@@ -67,14 +67,11 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     @callback
     def async_get_options_flow(config_entry: config_entries.ConfigEntry):
         """Return the shareable-calendar options flow."""
-        return CalendarFeedOptionsFlow(config_entry)
+        return CalendarFeedOptionsFlow()
 
 
 class CalendarFeedOptionsFlow(config_entries.OptionsFlow):
     """Show and rotate the 18 public calendar feed URLs."""
-
-    def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
-        self.config_entry = config_entry
 
     async def async_step_init(self, user_input: dict | None = None):
         return self.async_show_menu(
