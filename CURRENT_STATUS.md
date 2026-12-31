@@ -33,7 +33,8 @@ _Last reconciled: 2026-12-30_
 - Added `custom_components/linq_shelley/translations/en.json` with the complete existing config/options translations and added a regression test requiring it to match `strings.json`.
 - Fix commits: runtime translation file `5076d51b2f305706f6c8b885e511fafcc11faef9`; parity test `a7fff33c601204a911ca77c57d1c5914d2810a63`.
 - Exact-head workflow [52890047141](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890047141) completed successfully for feature head `3e62ba39faf148f2f0c16cd54417c550e3e4b0cf`: Python compile/tests and HACS validation both passed.
-- The user's installed `1.6.0b1` is unchanged. Corrected candidate `1.6.0b2` is being prepared; its version-bumped final commit still requires exact-head CI and explicit publication authorization.
+- Final corrected candidate `1.6.0b2` is prepared at `9a7c15404bb138757ade3ba97e7d98a30030a22d`. Exact-head workflow [52890509112](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890509112) completed successfully: Python compilation, full pytest suite, and HACS validation all passed.
+- The user's installed `1.6.0b1` is unchanged. Candidate `1.6.0b2` has not been tagged or published; explicit user authorization is required before publication.
 - No feed tokens were rotated, revoked, or displayed in chat. Both draft PRs remain open, draft, and unmerged.
 
 
@@ -47,7 +48,7 @@ _Last reconciled: 2026-12-30_
 
 ## Remaining validation and limitations
 
-- Exact-head CI for the final `1.6.0b2` candidate commit must pass before any publication.
+- Exact-head CI for final `1.6.0b2` candidate commit passed (workflow `52890509112`). Await explicit user authorization before publication.
 - Physical installation/update on the user's Home Assistant OS instance has not occurred.
 - Existing entity IDs and the 12 calendar entities still require physical HA verification.
 - Public HTTPS reachability and external access must be tested.
@@ -59,8 +60,7 @@ _Last reconciled: 2026-12-30_
 
 ## Next actions
 
-1. Finish preparing `1.6.0b2`, then verify exact-head CI on its final version-bumped commit.
-2. Wait for the user's explicit authorization before creating a tag or publishing the GitHub prerelease; authorization for `1.6.0b1` does not extend to `1.6.0b2`.
+1. Await the user's explicit authorization before creating a tag or publishing GitHub prerelease `1.6.0b2`; authorization for `1.6.0b1` does not extend to `1.6.0b2`.
 3. After authorization and installation, verify the Configure labels and all 18 feed links on the user's iPhone without rotating tokens.
 4. Continue public HTTPS reachability and Google Calendar / Apple Calendar subscription validation.
 5. Do not merge either draft PR or publish a stable release without separate explicit authorization.
