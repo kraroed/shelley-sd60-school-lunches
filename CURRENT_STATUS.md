@@ -9,7 +9,8 @@ _Last reconciled: 2026-12-30_
 - Baseline `main` HEAD: `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`
 - Integration domain: `linq_shelley`
 - Stable installed baseline: `1.5.3`
-- Prerelease candidate manifest version: `1.6.0b1`
+- Installed prerelease on the user's Home Assistant instance: `1.6.0b1`.
+- Prepared corrected prerelease candidate manifest version: `1.6.0b2` (not published or installed).
 - Baseline exact-head CI run [43380365006](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/43380365006) passed Python compile/tests and HACS validation.
 - Open issues: two issues are present; neither blocks the approved calendar-feed prerelease work.
 - Draft PR #2 and draft PR #3 remain open and unmerged.
@@ -20,7 +21,8 @@ _Last reconciled: 2026-12-30_
 - Feature branch: `feature/native-shareable-calendar-feeds`.
 - Feature PR: [#3 — Add native shareable school meal calendar feeds](https://github.com/kraroed/shelley-sd60-school-lunches/pull/3), open, draft, unmerged, targeting `main`.
 - Governance PR: [#2 — Add project governance and continuity documentation](https://github.com/kraroed/shelley-sd60-school-lunches/pull/2), open, draft, unmerged.
-- Prerelease candidate: `1.6.0b1`; manifest and changelog have been updated for opt-in testing.
+- Previous opt-in prerelease `1.6.0b1` is installed by the user but has the missing-runtime-translations defect described below.
+- Corrected opt-in prerelease candidate `1.6.0b2` is being prepared on this feature branch; publication remains unauthorized and pending exact-head CI.
 - Exact prerelease candidate commit `3076b7ca5018a6a5c47757648dc3e05e838986a7` passed exact-head workflow [52882446777](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52882446777): Python compilation, full pytest suite, and HACS validation all passed. Previous exact-head workflow [52880065975](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52880065975) passed Python compilation/tests and HACS validation on the prior feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`.
 - Earlier exact-head workflow [52879688208](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879688208) passed all jobs on `659ed95f3966f07f20f974aca1692fa80eb19d06`.
 
@@ -30,7 +32,8 @@ _Last reconciled: 2026-12-30_
 - Root cause found in repository packaging: the custom integration had `strings.json` but no `translations/en.json`. Home Assistant's custom-integration runtime reads compiled files from `translations/`; it does not load `strings.json` directly.
 - Added `custom_components/linq_shelley/translations/en.json` with the complete existing config/options translations and added a regression test requiring it to match `strings.json`.
 - Fix commits: runtime translation file `5076d51b2f305706f6c8b885e511fafcc11faef9`; parity test `a7fff33c601204a911ca77c57d1c5914d2810a63`.
-- Exact-head CI is pending. The user's installed 1.6.0b1 is unchanged; a corrected prerelease has not been authorized or published.
+- Exact-head workflow [52890047141](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890047141) completed successfully for feature head `3e62ba39faf148f2f0c16cd54417c550e3e4b0cf`: Python compile/tests and HACS validation both passed.
+- The user's installed `1.6.0b1` is unchanged. Corrected candidate `1.6.0b2` is being prepared; its version-bumped final commit still requires exact-head CI and explicit publication authorization.
 - No feed tokens were rotated, revoked, or displayed in chat. Both draft PRs remain open, draft, and unmerged.
 
 
@@ -44,7 +47,7 @@ _Last reconciled: 2026-12-30_
 
 ## Remaining validation and limitations
 
-- Exact-head CI for `1.6.0b1` must pass before tagging/publishing.
+- Exact-head CI for the final `1.6.0b2` candidate commit must pass before any publication.
 - Physical installation/update on the user's Home Assistant OS instance has not occurred.
 - Existing entity IDs and the 12 calendar entities still require physical HA verification.
 - Public HTTPS reachability and external access must be tested.
@@ -56,8 +59,8 @@ _Last reconciled: 2026-12-30_
 
 ## Next actions
 
-1. Confirm exact-head CI on the prerelease candidate.
-2. Publish GitHub prerelease `1.6.0b1` from the feature branch only after CI passes.
-3. Install through Home Assistant Marketplace with prereleases enabled and validate existing entities plus all 12 calendars.
-4. Verify public HTTPS access, Google Calendar and Apple Calendar subscriptions, menu correction propagation, stale-data behavior, and token revocation.
-5. Do not merge either draft PR or publish a stable release without explicit user authorization.
+1. Finish preparing `1.6.0b2`, then verify exact-head CI on its final version-bumped commit.
+2. Wait for the user's explicit authorization before creating a tag or publishing the GitHub prerelease; authorization for `1.6.0b1` does not extend to `1.6.0b2`.
+3. After authorization and installation, verify the Configure labels and all 18 feed links on the user's iPhone without rotating tokens.
+4. Continue public HTTPS reachability and Google Calendar / Apple Calendar subscription validation.
+5. Do not merge either draft PR or publish a stable release without separate explicit authorization.
