@@ -20,14 +20,14 @@ _Last reconciled: 2026-12-30_
 - Feature branch: `feature/native-shareable-calendar-feeds`.
 - Feature PR: [#3 — Add native shareable school meal calendar feeds](https://github.com/kraroed/shelley-sd60-school-lunches/pull/3), open, draft, unmerged, targeting `main`.
 - Governance PR: [#2 — Add project governance and continuity documentation](https://github.com/kraroed/shelley-sd60-school-lunches/pull/2), open, draft, unmerged.
-- Last feature code/test commit validated: `993c2b479dbc741ba5b5ae368c7d24b0379e7118`.
-- Exact-head workflow [52879257585](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879257585) completed successfully on that commit:
+- Latest feature head: `659ed95f3966f07f20f974aca1692fa80eb19d06`.
+- Latest exact-head workflow [52879688208](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879688208) completed successfully on that head:
   - Python compilation: passed.
   - Full pytest suite: passed.
   - HACS validation: passed.
 - The corrected date-boundary test verifies that an in-window January 18 all-day event may correctly have an exclusive January 19 `DTEND`, while January 19 is not included as an event `DTSTART` and the out-of-window lunch is excluded.
-- Subsequent commits `d9c5704407188888d890d0652a504c8788de6d92`, `d73d5c4f9c745be7f8fd14e8e262aca08f52ecae`, and `ac466b0beba0512ad37eb22a7732e752f3a9f07c` contain documentation-only reconciliation. No runtime code or tests changed after the passing CI commit.
-- Exact-head CI for the later documentation-only branch head has not yet been reported; the implementation and tests are validated on the preceding code/test commit.
+- Earlier exact-head workflow [52879257585](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879257585) also passed all jobs on code/test commit `993c2b479dbc741ba5b5ae368c7d24b0379e7118`.
+- The latest-head run confirms the subsequent documentation-only commits as well; no runtime code or tests changed after the passing code/test commit.
 
 ## Implemented capabilities
 
@@ -42,7 +42,6 @@ _Last reconciled: 2026-12-30_
 
 ## Remaining validation and limitations
 
-- Exact-head CI for the latest documentation-only branch head has not yet been confirmed; no runtime or test code changed after the passing CI commit above.
 - Physical installation/update on the user's Home Assistant OS instance has not occurred in this work cycle.
 - Existing entity IDs and the 12 calendar entities still require physical HA verification.
 - Public HTTPS reachability and external access must be tested.
@@ -54,7 +53,6 @@ _Last reconciled: 2026-12-30_
 
 ## Next actions
 
-1. Confirm whether GitHub Actions ran on the documentation-only commits after `993c2b479dbc741ba5b5ae368c7d24b0379e7118`; if not, treat the passing code/test commit as the current automated validation evidence.
-2. Arrange physical Home Assistant installation/update and validate existing entities plus all 12 calendars.
-3. Verify public HTTPS access, Google Calendar and Apple Calendar subscriptions, menu correction propagation, stale-data behavior, and token revocation.
-4. Do not merge either draft PR or publish a release without explicit user authorization.
+1. Arrange physical Home Assistant installation/update and validate existing entities plus all 12 calendars.
+2. Verify public HTTPS access, Google Calendar and Apple Calendar subscriptions, menu correction propagation, stale-data behavior, and token revocation.
+3. Do not merge either draft PR or publish a release without explicit user authorization.
