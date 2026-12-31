@@ -40,6 +40,7 @@ The feed is intended for public school-menu information. Nevertheless, bearer UR
 
 - Emit RFC 5545 `VCALENDAR` and all-day `VEVENT` entries.
 - Use stable event UIDs derived from school ID, meal, and menu date. The UID remains unchanged when menu text is corrected.
+- Set `DTSTAMP` and `LAST-MODIFIED` from the last successful source update that actually changed parsed menu content, not from every feed request. This keeps ETags stable between unchanged polling cycles and gives subscribers a meaningful revision timestamp.
 - Combined feeds include breakfast and lunch events; filtered feeds include only the selected meal.
 - Include the school name in the location and a clear meal label in the summary.
 - Include all available menu items in the description.
