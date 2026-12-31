@@ -119,6 +119,10 @@ def test_feed_manager_tokens_are_isolated_to_one_school_feed():
         meal="Lunch",
         last_update_success=True,
     )
+    from homeassistant.util import dt as dt_util
+
+    today = dt_util.now().date().isoformat()
+    coordinator.menus = {"Breakfast": {today: ["Pancakes"]}, "Lunch": {}}
     manager = object.__new__(CalendarFeedManager)
     manager.tokens = {feed_id("dean_goodsell", "breakfast"): "a-secret-token"}
     manager.coordinators = {"dean_goodsell": coordinator}
