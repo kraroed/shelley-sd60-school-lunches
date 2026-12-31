@@ -27,9 +27,9 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [x] Add tests for accepted feature behavior and the date-window boundary regression.
 - [ ] Check Home Assistant API/deprecation compatibility before using newer platform features.
 - [ ] Confirm the Lovelace card remains compatible with entity states and attributes.
-- [x] Python compilation passed on latest feature head `659ed95f3966f07f20f974aca1692fa80eb19d06`.
-- [x] Full pytest suite passed on latest feature head `659ed95f3966f07f20f974aca1692fa80eb19d06`.
-- [x] HACS validation passed on latest feature head `659ed95f3966f07f20f974aca1692fa80eb19d06`.
+- [x] Python compilation passed on latest feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`.
+- [x] Full pytest suite passed on latest feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`.
+- [x] HACS validation passed on latest feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`.
 - [x] Exact-head workflow [52879688208](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879688208) passed all jobs.
 - [x] Documentation-only commits after the validated code/test commit are included in the successful exact-head run.
 
@@ -59,7 +59,7 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [x] Provide authenticated options-flow display of share links; do not expose tokens in recorder-persisted entity state.
 - [x] Add parser, calendar, feed, token, and serialization regression tests.
 - [x] Diagnose and correct the initial CI test's exclusive all-day DTEND boundary assertion.
-- [x] Pass exact-head compile, full pytest, and HACS validation on latest feature head `659ed95f3966f07f20f974aca1692fa80eb19d06`.
+- [x] Pass exact-head compile, full pytest, and HACS validation on latest feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`.
 - [ ] Complete physical Home Assistant install/update and external HTTPS tests.
 - [ ] Validate subscription and menu correction behavior in Google Calendar and Apple Calendar.
 - [x] Update README, unreleased changelog, roadmap, architecture, and task documentation.
@@ -76,10 +76,14 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 
 ## Release readiness
 
-- [ ] Update integration version and changelog consistently.
-- [ ] Verify README, manifest, HACS metadata, and release package.
-- [ ] Pass required CI on the release commit.
-- [ ] Complete required Home Assistant installation checks.
-- [ ] Prepare user-facing release notes and migration notes, if any.
+- [x] Obtain explicit user authorization for an opt-in prerelease.
+- [x] Update manifest version to `1.6.0b1` and document prerelease scope in the changelog.
+- [x] Reconcile status and development log for prerelease preparation.
+- [ ] Verify README, manifest, HACS metadata, and release package for the candidate.
+- [ ] Pass required CI on the final exact prerelease commit.
+- [ ] Create the Git tag and publish GitHub prerelease `1.6.0b1` from the feature branch.
+- [ ] Enable prereleases for the repository in Home Assistant Marketplace and install the candidate.
+- [ ] Complete physical Home Assistant entity/calendar, HTTPS, Google/Apple subscription, stale-data, correction, and token-rotation checks.
+- [ ] Prepare and publish final user-facing release notes and migration notes, if any.
 
-Do not merge PR #2 or PR #3, publish a release, or bump the integration version without explicit user authorization.
+The user explicitly authorized prerelease `1.6.0b1` only. Do not merge PR #2 or PR #3 or publish a stable release without separate explicit authorization.
