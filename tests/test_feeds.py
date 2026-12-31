@@ -95,6 +95,72 @@ def test_breakfast_and_lunch_feeds_filter_independently():
     assert "SUMMARY:Breakfast:" not in lunch
 
 
+
+def test_grouped_menu_choices_precede_items_and_include_bold_html_alternative():
+    menus = {
+        "Lunch": {
+            "2026-01-05": [
+                "Russet Super Nachos",
+                "Refried Beans",
+                "Salsa",
+                "Pizza Ripper",
+                "Assorted Chips",
+                "Green Salad",
+                "Hamburger",
+                "Russet Bacon Hamburger",
+                "Grab N Go Toppings",
+                "Corn",
+                "Baby Carrots",
+            ]
+        }
+    }
+    groups = {
+        "Lunch": {
+            "2026-01-05": {
+                "Shared Items": ["Corn", "Baby Carrots"],
+                "Grab N Go": ["Hamburger", "Russet Bacon Hamburger", "Grab N Go Toppings"],
+                "Hot n Ready": ["Pizza Ripper", "Assorted Chips", "Green Salad"],
+                "Main Menu": ["Russet Super Nachos", "Refried Beans", "Salsa"],
+            }
+        }
+    }
+
+    body = serialize_calendar(
+        "Shelley High Lunch",
+        "shelley_high",
+        "Shelley High School",
+        "lunch",
+        menus,
+        groups,
+        today=date(2026, 1, 5),
+    )
+
+    description = body.split("DESCRIPTION:", 1)[1].split("\\r\\n", 1)[0]
+    assert description.startswith("Main Menu:\\n• Russet Super Nachos")
+    assert description.index("Main Menu:") < description.index("Hot n Ready:")
+    assert description.index("Hot n Ready:") < description.index("Grab N Go:")
+    assert description.index("Grab N Go:") < description.index("Shared Items:")
+    assert "X-ALT-DESC;FMTTYPE=text/html:" in body
+    assert "&lt;" not in body  # Menu text is treated as text, not trusted markup.
+    assert "<strong>Main Menu</strong>" in body
+    assert "<strong>Hot n Ready</strong>" in body
+    assert "DESCRIPTION:" in body
+
+
+def test_ungrouped_menu_description_remains_plain_text():
+    body = serialize_calendar(
+        "Lunch",
+        "riverview",
+        "Riverview Elementary",
+        "lunch",
+        {"Lunch": {"2026-01-05": ["Pizza", "Salad"]}},
+        today=date(2026, 1, 5),
+    )
+
+    assert "DESCRIPTION:Pizza\\nSalad" in body
+    assert "X-ALT-DESC;FMTTYPE=text/html:" not in body
+
+
 def test_event_uid_is_stable_when_menu_text_changes():
     first = serialize_calendar(
         "Lunch",
