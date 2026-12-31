@@ -1,14 +1,28 @@
 # Development Log
 
+## 2026-12-30 — Latest feature head passes all automated CI gates
+
+- Refreshed live GitHub state for draft PR #2 and draft PR #3. Both remain open, draft, unmerged, and mergeable; PR #3 still targets `main`.
+- Confirmed PR #3 head `659ed95f3966f07f20f974aca1692fa80eb19d06`.
+- Exact-head workflow [52879688208](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879688208) completed successfully on that head.
+- HACS validation: passed.
+- Python compilation: passed.
+- Full pytest suite: passed.
+- No workflow artifacts were produced.
+- This exact-head run validates the documentation-only reconciliations that followed the already passing feature code/test commit `993c2b479dbc741ba5b5ae368c7d24b0379e7118`; runtime code and tests were unchanged after that commit.
+- Updated `CURRENT_STATUS.md`, `TASK_CHECKLIST.md`, and this log to reflect the latest successful exact-head result.
+- Physical Home Assistant installation/update, public HTTPS reachability, Google Calendar and Apple Calendar subscription, menu correction propagation, stale-data behavior, and token revocation remain outstanding.
+- No release version bump, merge, or release occurred.
+
 ## 2026-12-30 — Calendar-feed CI passes; reconcile architecture documentation
 
 - Exact-head workflow [52879257585](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879257585) passed on commit `993c2b479dbc741ba5b5ae368c7d24b0379e7118`.
 - Python compilation passed; the full pytest suite passed; HACS validation passed.
 - The run validated the corrected iCalendar date-boundary test. The serializer correctly includes an in-window January 18 event with exclusive January 19 `DTEND`, excludes a January 19 `DTSTART`, and does not include the out-of-window lunch event.
 - After the passing code/test commit, made documentation-only reconciliations: clarified all-day `DTEND` and stable revision timestamps in `CALENDAR_FEED_ARCHITECTURE.md`; removed obsolete unresolved-design and pre-implementation language from `IMPLEMENTATION_ROADMAP.md`.
-- These later changes do not modify runtime code or tests. Exact-head CI has not yet been reported for the subsequent documentation-only head.
+- These later changes do not modify runtime code or tests. The latest-head workflow above subsequently validated the complete branch including these documentation changes.
 - Draft PR #2 and draft PR #3 remain open and unmerged. No version bump, merge, or release occurred.
-- Next: confirm the latest documentation commit's workflow state; then arrange physical Home Assistant installation, public HTTPS reachability, and Google/Apple calendar subscription validation.
+- Next: arrange physical Home Assistant installation, public HTTPS reachability, and Google/Apple calendar subscription validation.
 
 ## 2026-12-30 — Correct iCalendar 14-day boundary regression assertion
 
