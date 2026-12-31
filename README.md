@@ -21,7 +21,10 @@ The integration uses the district's public LINQ Connect menu API. No LINQ accoun
 - Today's menu sensor for every school
 - Tomorrow's menu sensor for every school
 - 14-day menu sensor for every school
-- Calendar entity for every school
+- Separate breakfast and lunch calendar entities for every school (12 total)
+- 18 read-only, token-protected iCalendar feeds: combined, breakfast-only, and lunch-only for each school
+- Authenticated options flow to display feed links and rotate/revoke all feed tokens
+- Rolling 14-day feeds generated from the existing coordinator data without extra LINQ requests
 - Full menu data in entity attributes
 - Separate Shelley High School lunch group sensors for Main Menu, Hot n Ready, Grab N Go, and Shared Items
 - Separate Hobbs Middle School lunch group sensors for Main Menu, Second Line, and Shared Items
@@ -88,9 +91,42 @@ Each school receives:
 - `<School> <Meal> Tomorrow` – item count (or `No menu`), with the complete list in the `menu` attribute
 - `<School> <Meal> Menu` – number of days returned, with the full date-to-items mapping in `menu`
 - `<School> <Meal> 14 Day Menu` – number of days returned, with the full date-to-items mapping in `menu`
-- `<School> <Meal> Calendar` – all-day calendar events for days with menu items
+- `<School> Breakfast Calendar` and `<School> Lunch Calendar` – all-day events with stable event UIDs
 
 The Shelley High and Hobbs Middle lunch group sensors also expose date-to-items mappings for their respective menu groups. Daily sensors use Home Assistant's configured timezone when determining the menu date.
+
+## Shareable calendars
+
+The integration publishes 18 read-only iCalendar subscription feeds:
+
+- One combined breakfast-and-lunch feed for each school
+- One breakfast-only feed for each school
+- One lunch-only feed for each school
+
+The feeds use the same six school coordinators as the sensors. Each school is queried once per polling cycle, and both meal types are parsed from that response. Feed requests do not trigger additional LINQ requests.
+
+### Get the feed links
+
+1. Open **Settings → Devices & services → Shelley SD60 School Lunches**.
+2. Choose **Configure**.
+3. Select **Show calendar feed links**.
+4. Copy the URL for the school and meal combination you want to share.
+
+The integration generates an independent, unguessable bearer URL for each feed. Anyone who has a URL can read that school's public menu feed. Treat the URLs as shareable secrets.
+
+To revoke every existing feed URL, choose **Configure → Rotate all calendar feed links** and confirm. All 18 old URLs stop working and new URLs are generated.
+
+### External access requirement
+
+To share feeds with people outside your home network, configure a publicly reachable **HTTPS** Home Assistant external URL and ensure your Home Assistant instance is reachable from the internet (for example through a supported secure remote-access setup). If no HTTPS external URL is configured, the options flow shows relative paths and warns that they are not externally shareable yet.
+
+### Calendar clients and update timing
+
+The iCalendar URLs can be subscribed to by calendar clients that support iCalendar URL subscriptions, including Google Calendar, Apple Calendar, and Outlook. Google Calendar URL subscriptions are added from its web interface; the Google Calendar mobile app does not provide the add-by-URL workflow.
+
+Each feed contains the next 14 local calendar days for which LINQ menu data is available. The integration refreshes its source data according to the configured polling interval. Calendar providers decide when they re-fetch subscribed URLs, so changes may take additional time to appear in an external calendar. The integration does not write to Google accounts or require Google OAuth.
+
+Each event has a stable UID based on school, meal, and date, so a menu correction retains the same event identity when a calendar provider refreshes the feed.
 
 ## LINQ configuration
 
@@ -116,7 +152,7 @@ python -m compileall -q custom_components/linq_shelley
 python -m pytest -q
 ```
 
-The tests cover all six district building IDs, LINQ date normalization, breakfast/lunch filtering, menu de-duplication, known menu-group labels, API request parameters, malformed responses, HTTP errors, and connection failures.
+The tests cover all six district building IDs, LINQ date normalization, breakfast/lunch parsing from one response, menu de-duplication, known menu-group labels, API request parameters, malformed responses, HTTP errors, connection failures, calendar event UIDs, iCalendar serialization and escaping, UTF-8-safe line folding, 18-feed token isolation, and token rotation.
 
 ## License
 
