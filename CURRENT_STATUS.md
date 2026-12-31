@@ -1,6 +1,6 @@
 # Current Status
 
-_Last reconciled: 2026-12-30_
+_Last reconciled: 2026-12-31_
 
 
 
@@ -26,6 +26,13 @@ _Last reconciled: 2026-12-30_
 - Baseline exact-head CI run [43380365006](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/43380365006) passed Python compile/tests and HACS validation.
 - Open issues: two issues are present; neither blocks the approved calendar-feed prerelease work.
 - Draft PR #2 and draft PR #3 remain open and unmerged.
+
+## Latest grouped-description implementation validation — 2026-12-31
+
+- Grouped menu descriptions are implemented on PR #3 head `86f235ab2c353b18e3fb7763680c1599d87084fb`.
+- Exact-head workflow [52905218482](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52905218482) passed: HACS validation, Python compilation, and full test suite.
+- PR #3 remains open, draft, unmerged. The implementation is not included in the installed `1.6.0b2` release; no newer prerelease has been authorized or published.
+- Physical rich-text/bold-heading rendering remains unverified. The plain-text grouped ordering remains the compatibility fallback.
 
 ## Active work — native shareable calendar feeds
 
@@ -72,7 +79,7 @@ _Last reconciled: 2026-12-30_
 
 ## Next actions
 
-1. Continue exact-head automated validation of the grouped menu-description update, then physically verify rich-description rendering in the user's calendar client.
+1. Physically verify rich-description rendering of grouped headings in the user's calendar client after a separately authorized prerelease is prepared, published, and installed.
 3. After authorization and installation, verify the Configure labels and all 18 feed links on the user's iPhone without rotating tokens.
 4. Continue public HTTPS reachability and Google Calendar / Apple Calendar subscription validation.
 5. Do not merge either draft PR or publish a stable release without separate explicit authorization.
