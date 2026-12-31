@@ -1,3 +1,15 @@
+## 2026-12-31 — 1.6.0b4 rotation and Apple Calendar replacement physically validated
+
+- **Release:** Refreshed live GitHub state. Prerelease `1.6.0b4` is published, targets temporary branch `release/1.6.0b4`, and points to exact candidate commit `ffece4a63cfa7f06778d15230783fecf80bd50e1`. Exact-head workflow [52916833862](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52916833862) passed Python compilation, full pytest, and HACS validation.
+- **Installation:** User confirmed 1.6.0b4 was installed and Home Assistant restarted.
+- **Rotation:** User submitted the authorized all-18 feed rotation. Home Assistant returned to the shareable-feed page and displayed all 18 replacement feeds. Treat all previous links as revoked. No direct negative request was made to every old URL, so do not claim independent endpoint-by-endpoint revocation testing.
+- **Subscriber inventory:** User confirmed Shelley High School was the only active subscription and that no other feeds were shared or subscribed.
+- **Apple Calendar:** User removed the old Shelley High School subscription and successfully added the new replacement feed copied privately from Home Assistant. User confirmed the menu is listed correctly and reads adequately.
+- **Rendering limitation:** Apple Calendar does not render the optional bold HTML headings. The standard plain-text grouped description is readable and accepted. Mark grouped ordering/readability physically validated; bold rendering is not supported in this tested client.
+- **Security:** Never reproduce the previously exposed bearer URL or any replacement URL/token in project documentation, logs, or chat.
+- **Project state:** PR #2 and PR #3 remain open, draft, and unmerged. No stable release or merge was performed.
+- **Next:** Menu-correction refresh propagation through external calendar-provider polling remains to be tested if/when a suitable menu change occurs.
+
 ## 2026-12-31 — Transactional token rotation fix validated; prepare 1.6.0b4
 
 - **Context:** The user authorized rotation of all 18 calendar-feed bearer links. The first attempt on installed 1.6.0b3 returned “Unknown error occurred” and no replacement links appeared. A private comparison found the currently displayed Shelley High School lunch token identical to the existing iPhone subscription token; this does not establish the state of all 18 feeds.
