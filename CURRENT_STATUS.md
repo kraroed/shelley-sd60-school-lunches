@@ -2,6 +2,18 @@
 
 _Last reconciled: 2026-12-30_
 
+
+
+## Latest physical feed validation — 2026-12-30
+
+- User installed and restarted published prerelease `1.6.0b2`.
+- User confirmed both Configure option labels are readable and the Show calendar feed links option displays all 18 URLs. No URLs were shared in chat.
+- User confirmed the Home Assistant external URL uses HTTPS.
+- User opened one feed over cellular data with Wi-Fi disabled and saw actual all-day lunch events in Safari, confirming external reachability and populated iCalendar content for that feed.
+- User added the Shelley High School feed to a calendar app. The rendered event showed the complete menu items and the LINQ choice groups (Main Menu, Hot n Ready, Grab N Go, Shared Items), but displayed a flat item list before the group summary. This prompted the approved grouped-description improvement.
+- Only one feed has been physically tested. The remaining 17 feeds have not been individually tested. Calendar-client refresh behavior and rich-text rendering remain to be checked.
+- All existing feed URLs/tokens remain unchanged; no rotation or revocation occurred.
+
 ## Repository baseline
 
 - Repository: [kraroed/shelley-sd60-school-lunches](https://github.com/kraroed/shelley-sd60-school-lunches)
@@ -9,8 +21,8 @@ _Last reconciled: 2026-12-30_
 - Baseline `main` HEAD: `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`
 - Integration domain: `linq_shelley`
 - Stable installed baseline: `1.5.3`
-- Installed prerelease on the user's Home Assistant instance: `1.6.0b1`.
-- Prepared corrected prerelease candidate manifest version: `1.6.0b2` (not published or installed).
+- Installed prerelease on the user's Home Assistant instance: `1.6.0b2`.
+- Published and installed opt-in prerelease: `1.6.0b2`.
 - Baseline exact-head CI run [43380365006](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/43380365006) passed Python compile/tests and HACS validation.
 - Open issues: two issues are present; neither blocks the approved calendar-feed prerelease work.
 - Draft PR #2 and draft PR #3 remain open and unmerged.
@@ -21,8 +33,8 @@ _Last reconciled: 2026-12-30_
 - Feature branch: `feature/native-shareable-calendar-feeds`.
 - Feature PR: [#3 — Add native shareable school meal calendar feeds](https://github.com/kraroed/shelley-sd60-school-lunches/pull/3), open, draft, unmerged, targeting `main`.
 - Governance PR: [#2 — Add project governance and continuity documentation](https://github.com/kraroed/shelley-sd60-school-lunches/pull/2), open, draft, unmerged.
-- Previous opt-in prerelease `1.6.0b1` is installed by the user but has the missing-runtime-translations defect described below.
-- Corrected opt-in prerelease candidate `1.6.0b2` is being prepared on this feature branch; publication remains unauthorized and pending exact-head CI.
+- Opt-in prerelease `1.6.0b2` is installed; the missing-runtime-translations defect from `1.6.0b1` was fixed and physically verified.
+- Prerelease `1.6.0b2` is published and installed. User has now approved grouped calendar-description formatting work on this same draft PR.
 - Exact prerelease candidate commit `3076b7ca5018a6a5c47757648dc3e05e838986a7` passed exact-head workflow [52882446777](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52882446777): Python compilation, full pytest suite, and HACS validation all passed. Previous exact-head workflow [52880065975](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52880065975) passed Python compilation/tests and HACS validation on the prior feature head `40010c4b0de26fd56efebee63ff6c6486edcbeb7`.
 - Earlier exact-head workflow [52879688208](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879688208) passed all jobs on `659ed95f3966f07f20f974aca1692fa80eb19d06`.
 
@@ -34,7 +46,7 @@ _Last reconciled: 2026-12-30_
 - Fix commits: runtime translation file `5076d51b2f305706f6c8b885e511fafcc11faef9`; parity test `a7fff33c601204a911ca77c57d1c5914d2810a63`.
 - Exact-head workflow [52890047141](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890047141) completed successfully for feature head `3e62ba39faf148f2f0c16cd54417c550e3e4b0cf`: Python compile/tests and HACS validation both passed.
 - Final corrected candidate `1.6.0b2` is prepared at `9a7c15404bb138757ade3ba97e7d98a30030a22d`. Exact-head workflow [52890509112](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890509112) completed successfully: Python compilation, full pytest suite, and HACS validation all passed.
-- The user's installed `1.6.0b1` is unchanged. Candidate `1.6.0b2` has not been tagged or published; explicit user authorization is required before publication.
+- The user published and installed prerelease `1.6.0b2`; the translation fix is physically confirmed.
 - No feed tokens were rotated, revoked, or displayed in chat. Both draft PRs remain open, draft, and unmerged.
 
 
@@ -48,8 +60,8 @@ _Last reconciled: 2026-12-30_
 
 ## Remaining validation and limitations
 
-- Exact-head CI for final `1.6.0b2` candidate commit passed (workflow `52890509112`). Await explicit user authorization before publication.
-- Physical installation/update on the user's Home Assistant OS instance has not occurred.
+- Exact-head CI for the published `1.6.0b2` release commit passed (workflow `52890509112`).
+- Physical installation/update of `1.6.0b2` occurred and the user confirmed the Configure labels and all 18 feed links.
 - Existing entity IDs and the 12 calendar entities still require physical HA verification.
 - Public HTTPS reachability and external access must be tested.
 - Google Calendar web subscription and Apple Calendar subscription must be tested using clients without Home Assistant access.
@@ -60,7 +72,7 @@ _Last reconciled: 2026-12-30_
 
 ## Next actions
 
-1. Await the user's explicit authorization before creating a tag or publishing GitHub prerelease `1.6.0b2`; authorization for `1.6.0b1` does not extend to `1.6.0b2`.
+1. Continue exact-head automated validation of the grouped menu-description update, then physically verify rich-description rendering in the user's calendar client.
 3. After authorization and installation, verify the Configure labels and all 18 feed links on the user's iPhone without rotating tokens.
 4. Continue public HTTPS reachability and Google Calendar / Apple Calendar subscription validation.
 5. Do not merge either draft PR or publish a stable release without separate explicit authorization.
