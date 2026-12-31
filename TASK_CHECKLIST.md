@@ -44,6 +44,23 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [ ] Define 14-day feed window and prove external Google/Apple subscription behavior.
 - [ ] Write implementation/test/migration plan and obtain approval before runtime changes.
 
+## Native shareable calendar feeds — approved / in progress
+
+- [x] User approved native Shelley-managed iCalendar feeds for phase one.
+- [x] Confirmed 18 feeds: combined, breakfast-only, and lunch-only for each of six schools.
+- [x] Document endpoint, bearer-token, external HTTPS, event UID, serialization, and test architecture.
+- [ ] Parse both meals from each school's existing LINQ response without extra requests.
+- [ ] Preserve existing sensor data and entity unique IDs.
+- [ ] Add complementary meal calendar entities (12 school/meal calendars total).
+- [ ] Implement 18 read-only `.ics` feeds with a rolling 14-day window.
+- [ ] Persist 18 independent tokens and support revocation/rotation.
+- [ ] Provide authenticated options-flow display of share links; never expose tokens in recorder-persisted entity state.
+- [ ] Add comprehensive parser, calendar, feed, token, and serialization tests.
+- [ ] Pass exact-head CI.
+- [ ] Complete physical Home Assistant install/update and external HTTPS tests.
+- [ ] Validate subscription and menu correction behavior in Google Calendar and Apple Calendar.
+- [ ] Update README, changelog, and release metadata only after implementation and validation gates pass.
+
 ## New implementation proposals
 
 - [ ] Capture each user proposal in `IMPLEMENTATION_ROADMAP.md`.
