@@ -107,7 +107,7 @@ The feeds use the same six school coordinators as the sensors. Each school is qu
 
 ### Get the feed links
 
-The integration includes its English Home Assistant runtime translations under `custom_components/linq_shelley/translations/en.json`. These provide the visible options-flow menu labels and the feed-link description on custom installations.
+The integration includes its English Home Assistant runtime translations under `custom_components/linq_shelley/translations/en.json`. These provide the visible options-flow menu labels and the feed-link description on custom installations. A regression test checks that this runtime file stays synchronized with `strings.json`; the corrected packaging is included in the prepared `1.6.0b2` opt-in prerelease candidate.
 
 1. Open **Settings → Devices & services → Shelley SD60 School Lunches**.
 2. Choose **Configure**.
