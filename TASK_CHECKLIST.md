@@ -96,9 +96,10 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [x] Pass required CI on exact candidate commit `3076b7ca5018a6a5c47757648dc3e05e838986a7` (workflow [52882446777](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52882446777)).
 - [x] Prepare corrected opt-in prerelease candidate `1.6.0b2` in manifest, changelog, README, status, checklist, and development log.
 - [x] Pass exact-head CI on final version-bumped `1.6.0b2` candidate commit `9a7c15404bb138757ade3ba97e7d98a30030a22d` (workflow [52890509112](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890509112)); Python compilation, full pytest suite, and HACS validation passed.
-- [ ] Only after separate explicit user authorization, create the Git tag and publish GitHub prerelease `1.6.0b2` from the feature branch.
-- [ ] Enable prereleases for the repository in Home Assistant Marketplace and install the candidate.
-- [ ] Complete physical Home Assistant entity/calendar, HTTPS, Google/Apple subscription, stale-data, correction, and token-rotation checks.
-- [x] Prepare copy-ready prerelease tag, title, and description; publication remains pending.
+- [x] User explicitly authorized, published, and installed prerelease `1.6.0b2`.
+- [x] Enable prereleases and install `1.6.0b2` in Home Assistant.
+- [x] Physically verify the corrected Configure labels, all 18 links display, HTTPS external URL, and one feed's external cellular access and event content.
+- [ ] Validate the remaining 17 feeds, calendar-client refresh/correction behavior, and rich-description rendering. Do not rotate tokens without separate explicit authorization.
+- [x] Prepare copy-ready prerelease tag, title, and description; prerelease `1.6.0b2` is published and installed.
 
-The user explicitly authorized publication of prerelease `1.6.0b1` only. That authorization does not extend to `1.6.0b2`; wait for explicit authorization before tagging or publishing it. Do not merge PR #2 or PR #3 or publish a stable release without separate explicit authorization.
+The user explicitly authorized publication of prerelease `1.6.0b2`, and confirmed it is published and installed. Do not merge PR #2 or PR #3 or publish a stable release without separate explicit authorization.
