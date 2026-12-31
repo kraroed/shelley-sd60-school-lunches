@@ -134,7 +134,7 @@ class CalendarFeedManager:
     def __init__(self, hass: HomeAssistant, coordinators: dict[str, Any]) -> None:
         self.hass = hass
         self.coordinators = coordinators
-        self.store = Store(hass, STORAGE_VERSION, STORAGE_KEY)
+        self.store = Store(hass, STORAGE_VERSION, STORAGE_KEY, private=True)
         self.tokens: dict[str, str] = {}
 
     async def async_load(self) -> None:
@@ -241,6 +241,9 @@ class CalendarFeedView(HomeAssistantView):
         manager: CalendarFeedManager | None = self.hass.data.get(DOMAIN, {}).get("feed_manager")
         if manager is None:
             return web.Response(status=503, text="Calendar feeds are temporarily unavailable")
+        external_url = self.hass.config.external_url
+        if not external_url or urlsplit(external_url).scheme.lower() != "https":
+            return web.Response(status=503, text="Configure a secure HTTPS external URL before sharing feeds")
         rendered = manager.render(token)
         if rendered is None:
             return web.Response(status=404, text="Calendar feed not found")
@@ -254,6 +257,8 @@ class CalendarFeedView(HomeAssistantView):
             "Cache-Control": "public, max-age=300",
             "Content-Disposition": 'inline; filename="school-menu.ics"',
             "ETag": f'"{etag}"',
+            "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer",
         }
         if stale:
             headers["X-Menu-Data-Stale"] = "true"
