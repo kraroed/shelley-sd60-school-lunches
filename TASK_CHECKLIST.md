@@ -49,17 +49,17 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [x] User approved native Shelley-managed iCalendar feeds for phase one.
 - [x] Confirmed 18 feeds: combined, breakfast-only, and lunch-only for each of six schools.
 - [x] Document endpoint, bearer-token, external HTTPS, event UID, serialization, and test architecture.
-- [ ] Parse both meals from each school's existing LINQ response without extra requests.
-- [ ] Preserve existing sensor data and entity unique IDs.
-- [ ] Add complementary meal calendar entities (12 school/meal calendars total).
-- [ ] Implement 18 read-only `.ics` feeds with a rolling 14-day window.
-- [ ] Persist 18 independent tokens and support revocation/rotation.
-- [ ] Provide authenticated options-flow display of share links; never expose tokens in recorder-persisted entity state.
-- [ ] Add comprehensive parser, calendar, feed, token, and serialization tests.
-- [ ] Pass exact-head CI.
+- [x] Parse both meals from each school's existing LINQ response without extra requests.
+- [x] Preserve existing sensor data and configured-meal calendar unique IDs.
+- [x] Add complementary meal calendar entities (12 school/meal calendars total).
+- [x] Implement 18 read-only iCalendar feeds with a rolling 14-day window.
+- [x] Persist 18 independent tokens with private storage and support revocation/rotation.
+- [x] Provide authenticated options-flow display of share links; do not expose tokens in recorder-persisted entity state.
+- [x] Add parser, calendar, feed, token, and serialization regression tests.
+- [ ] Pass exact-head CI on the final feature head.
 - [ ] Complete physical Home Assistant install/update and external HTTPS tests.
 - [ ] Validate subscription and menu correction behavior in Google Calendar and Apple Calendar.
-- [ ] Update README, changelog, and release metadata only after implementation and validation gates pass.
+- [x] Update README, unreleased changelog, roadmap, architecture, and task documentation.
 
 ## New implementation proposals
 
