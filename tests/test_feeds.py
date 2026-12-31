@@ -60,6 +60,7 @@ def test_combined_feed_contains_both_meals_and_school_metadata():
     assert "SUMMARY:Breakfast: Pancakes\\, syrup" in body
     assert "SUMMARY:Lunch: Pizza\\; cheese" in body
     assert "LOCATION:Dean Goodsell Elementary" in body
+    assert "LAST-MODIFIED:20260105T120000Z" in body
     assert "UID:dean_goodsell-breakfast-20260105@linq-shelley" in body
     assert "UID:dean_goodsell-lunch-20260105@linq-shelley" in body
     assert "20260119" not in body
@@ -205,3 +206,22 @@ async def test_feed_endpoint_requires_https_external_url():
     response = await view.get(SimpleNamespace(headers={}), "valid-looking-token")
 
     assert response.status == 503
+
+
+
+def test_feed_links_are_relative_when_https_external_url_is_not_configured():
+    from custom_components.linq_shelley.const import SCHOOLS
+    from custom_components.linq_shelley.feeds import FEED_TYPES
+
+    manager = object.__new__(CalendarFeedManager)
+    manager.hass = SimpleNamespace(config=SimpleNamespace(external_url="http://home.example.org"))
+    manager.tokens = {
+        feed_id(school_id, feed_type): f"token-{school_id}-{feed_type}-long-enough"
+        for school_id in SCHOOLS
+        for feed_type in FEED_TYPES
+    }
+
+    links = manager.feed_links()
+
+    assert len(links) == 18
+    assert all(url.startswith("/api/linq_shelley/calendar/") for _, url in links)
