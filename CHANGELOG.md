@@ -4,13 +4,12 @@
 
 - No unreleased changes recorded.
 
-## 1.6.0b4 - 2026-12-31 (prepared prerelease candidate; not published)
+## 1.6.0b4 - 2026-12-31 (published prerelease)
 
 - Make all-feed token rotation transactional: persist the complete replacement token set before switching the active in-memory tokens, so a storage failure does not revoke currently active links.
 - Add a regression test proving that a failed token save leaves the existing active tokens unchanged.
-- Document the authorized but inconclusive 1.6.0b3 rotation attempt and the private comparison showing the Shelley High School lunch token remained identical to the existing iPhone subscription. The exposed token remains compromised; do not retry on 1.6.0b3.
 
-**Validation:** The implementation and failure regression test passed exact-head workflow [52916343994](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52916343994) on commit `7694eac8a28faa1862b9a4eee7709e906a3d778d`; Python compilation, the full pytest suite, and HACS validation all passed. The 1.6.0b4 version-bumped candidate requires its own exact-head CI before publication. This candidate is not published; obtain separate explicit authorization before creating a tag or GitHub prerelease. User has 1.6.0b3 installed. Do not retry rotation until the corrected prerelease is installed.
+**Release and validation:** Published prerelease `1.6.0b4` targets temporary branch `release/1.6.0b4` at exact commit `ffece4a63cfa7f06778d15230783fecf80bd50e1`. Exact-head workflow [52916833862](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52916833862) passed Python compilation, the full pytest suite, and HACS validation. User installed the prerelease and restarted Home Assistant. The user then submitted the authorized rotation; Home Assistant displayed all 18 replacement feed links. The user removed the old Shelley High School subscription from iPhone Apple Calendar and successfully added the replacement link. The menu appears in the intended grouped order and reads adequately. Apple Calendar does not render the optional bold HTML headings; the plain-text fallback is accepted. Treat old feed URLs as revoked; direct negative testing of each old URL was not performed. No bearer URL or token is reproduced here.
 
 ## 1.6.0b3 - 2026-12-30 (published prerelease)
 
