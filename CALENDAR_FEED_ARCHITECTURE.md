@@ -26,13 +26,13 @@ No extra LINQ requests are introduced by the feed endpoint or by calendar subscr
 
 - Register one read-only Home Assistant HTTP view with authentication disabled only because external calendar clients cannot provide a Home Assistant login.
 - Require an unguessable, per-feed bearer token in every request. A token grants read-only access to exactly one feed.
-- Generate tokens with a cryptographically secure random generator and persist them using Home Assistant's `Store` helper.
+- Generate tokens with a cryptographically secure random generator and persist them using Home Assistant's `Store` helper with private file permissions.
 - Never accept a school or meal selector from the request independently of the token mapping. The token itself selects exactly one fixed feed definition.
 - Invalid or revoked tokens return 404 and reveal no feed metadata.
 - Support rotating all feed tokens through the integration options flow; old URLs stop working after rotation.
 - Never expose Home Assistant access tokens or other credentials.
 - Display feed links only in an authenticated administrator-facing options-flow screen, not as sensor attributes or recorder-persisted states.
-- Use `hass.config.external_url` when configured. If no external HTTPS URL is configured, show the relative feed paths and explain that external HTTPS reachability must be configured before sharing.
+- Use `hass.config.external_url` when configured. The endpoint returns HTTP 503 unless a HTTPS external URL is configured. If no external HTTPS URL is configured, the options flow shows relative feed paths and explains that external HTTPS reachability must be configured before sharing.
 
 The feed is intended for public school-menu information. Nevertheless, bearer URLs are secrets: anyone who receives one can read that feed. HTTPS is required when sharing outside the local network.
 
