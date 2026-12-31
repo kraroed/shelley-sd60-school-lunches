@@ -67,6 +67,16 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [ ] Validate subscription and menu correction behavior in Google Calendar and Apple Calendar.
 - [x] Update README, unreleased changelog, roadmap, architecture, and task documentation.
 
+## Grouped calendar menu descriptions
+
+- [x] User approved grouped choices before items, with Shared Items last and bold headings where supported.
+- [x] Implement deterministic menu-group ordering and preserve ungrouped source items.
+- [x] Retain standards-based plain-text DESCRIPTION and add best-effort HTML X-ALT-DESC.
+- [x] Add regression tests for ordering, item preservation, rich alternative, and ungrouped fallback.
+- [ ] Run Python compilation and the full pytest suite on the exact updated PR #3 head.
+- [ ] Confirm GitHub Actions passes on that exact head.
+- [ ] Physically verify how the user's calendar app renders grouped headings; do not promise bold if the client ignores X-ALT-DESC.
+
 ## New implementation proposals
 
 - [ ] Capture each user proposal in `IMPLEMENTATION_ROADMAP.md`.
