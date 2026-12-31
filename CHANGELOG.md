@@ -2,12 +2,16 @@
 
 ## Unreleased
 
+## 1.6.0b1 - 2026-12-30 (prerelease)
+
 - Add breakfast and lunch calendar entities for every school while preserving existing configured-meal entity IDs.
 - Parse both meals from each school's existing LINQ response, without additional polling requests.
 - Add 18 read-only token-protected iCalendar feeds (combined, breakfast-only, and lunch-only for each school), with a rolling 14-day window.
 - Add authenticated options-flow access to feed URLs and all-feed token rotation.
 - Add stable event UIDs and RFC 5545 serialization, escaping, and UTF-8-safe line folding.
+- Preserve the existing `linq_shelley` integration domain and existing configured-meal sensor contract.
 
+**Prerelease validation status:** Automated Python compilation, the full pytest suite, and HACS validation must pass on the exact tagged commit. Physical Home Assistant installation, public HTTPS reachability, and Google/Apple calendar subscription behavior remain to be validated. This prerelease is intended for opt-in testing and is not a stable release.
 
 ## 1.5.3 - 2026-11-12
 
@@ -64,7 +68,7 @@
 
 ## 1.4.0 - 2026-10-26
 
-- Renamed the project branding to **Shelley SD60 School Lunches**.
+- Renamed the project branding to **Shelley School District 60 School Lunches**.
 - Updated README, HACS metadata, and GitHub links for `shelley-sd60-school-lunches`.
 - Kept the Home Assistant integration domain `linq_shelley` unchanged to preserve configuration compatibility.
 
