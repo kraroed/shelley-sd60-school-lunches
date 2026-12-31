@@ -5,7 +5,7 @@
 - Confirmed PR #3 feature head `3e62ba39faf148f2f0c16cd54417c550e3e4b0cf` through exact-head workflow [52890047141](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890047141).
 - Both jobs completed successfully: Python compile and full pytest suite passed; HACS validation passed.
 - Prepared corrected opt-in prerelease candidate `1.6.0b2` by updating the integration manifest, changelog, README, current status, checklist, and this log. The candidate includes `translations/en.json` and the parity regression test.
-- The version-bumped final candidate commit still requires its own exact-head CI run.
+- Final candidate commit `9a7c15404bb138757ade3ba97e7d98a30030a22d` passed exact-head workflow [52890509112](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890509112): Python compilation, full pytest suite, and HACS validation all passed.
 - No Git tag or GitHub release has been created. User authorization for `1.6.0b1` does not authorize publication of `1.6.0b2`; wait for explicit authorization.
 - Installed HA version remains `1.6.0b1`; the corrected options flow has not yet been physically verified on the user's iPhone.
 - No feed bearer tokens were rotated, revoked, or disclosed. PR #2 and PR #3 remain open, draft, and unmerged.
