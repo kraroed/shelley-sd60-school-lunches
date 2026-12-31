@@ -154,19 +154,27 @@ def _format_menu_description(
 
     plain_lines: list[str] = []
     html_lines: list[str] = []
-    included: set[str] = set()
+    included = {
+        item for group_items in available_groups.values() for item in group_items
+    }
+    # Preserve source items that LINQ did not assign to a named group.
+    ungrouped = [item for item in items if item and item not in included]
+    other_items_written = False
     for name in ordered_names:
+        # Keep Shared Items as the final section, even when a source item is ungrouped.
+        if name == "Shared Items" and ungrouped:
+            plain_lines.append("Other Items:")
+            html_lines.append("<strong>Other Items</strong>")
+            plain_lines.extend(f"• {item}" for item in ungrouped)
+            html_lines.extend(f"• {html.escape(item, quote=True)}" for item in ungrouped)
+            other_items_written = True
         group_items = available_groups[name]
         plain_lines.append(f"{name}:")
         html_lines.append(f"<strong>{html.escape(name)}</strong>")
         for item in group_items:
             plain_lines.append(f"• {item}")
             html_lines.append(f"• {html.escape(item, quote=True)}")
-            included.add(item)
-
-    # Preserve any source items that LINQ did not assign to a named group.
-    ungrouped = [item for item in items if item and item not in included]
-    if ungrouped:
+    if ungrouped and not other_items_written:
         plain_lines.append("Other Items:")
         html_lines.append("<strong>Other Items</strong>")
         plain_lines.extend(f"• {item}" for item in ungrouped)
