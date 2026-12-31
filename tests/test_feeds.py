@@ -3,6 +3,8 @@ from __future__ import annotations
 from datetime import date, datetime, timezone
 from types import SimpleNamespace
 
+import pytest
+
 from custom_components.linq_shelley.feeds import (
     CalendarFeedManager,
     escape_ical_text,
@@ -145,6 +147,7 @@ class _MemoryStore:
         self.data = data
 
 
+@pytest.mark.asyncio
 async def test_feed_tokens_are_persisted_and_rotation_revokes_old_urls():
     from custom_components.linq_shelley.const import SCHOOLS
     from custom_components.linq_shelley.feeds import FEED_TYPES
