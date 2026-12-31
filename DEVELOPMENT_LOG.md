@@ -1,5 +1,16 @@
 # Development Log
 
+## 2026-12-30 — Diagnose and fix blank options-flow UI
+
+- Reproduced the reported behavior from the user's observations: blank Configure menu labels and a feed-link form that showed only the Done checkbox, with no description or URLs.
+- Inspected the live feature branch and current Home Assistant developer documentation. Custom integrations load translations from `translations/<language>.json`; `strings.json` is a source file and is not read directly at runtime.
+- Confirmed the feature branch contained `custom_components/linq_shelley/strings.json` but no `custom_components/linq_shelley/translations/en.json`. This packaging defect explains both missing labels and missing feed description.
+- Added a complete `translations/en.json` mirroring the existing source strings in commit `5076d51b2f305706f6c8b885e511fafcc11faef9`.
+- Added `tests/test_translations.py` to assert that the runtime English translations remain identical to `strings.json`, commit `a7fff33c601204a911ca77c57d1c5914d2810a63`.
+- Exact-head CI and physical iPhone retest are pending. The installed 1.6.0b1 has not changed; do not assume the fix is installed or verified until a corrected opt-in prerelease is separately authorized, published, and installed.
+- No feed tokens were rotated or revoked. PR #3 remains open, draft, and unmerged; PR #2 remains open, draft, and unmerged.
+
+
 ## 2026-12-30 — Exact-head prerelease validation passed
 
 - Exact prerelease candidate commit `3076b7ca5018a6a5c47757648dc3e05e838986a7` passed workflow [52882446777](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52882446777).
