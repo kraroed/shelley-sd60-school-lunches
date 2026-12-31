@@ -64,8 +64,11 @@ def test_combined_feed_contains_both_meals_and_school_metadata():
     assert "LAST-MODIFIED:20260105T120000Z" in body
     assert "UID:dean_goodsell-breakfast-20260105@linq-shelley" in body
     assert "UID:dean_goodsell-lunch-20260105@linq-shelley" in body
-    assert "20260119" not in body
-    assert body.count("BEGIN:VEVENT") == 2
+    # January 19 is the exclusive DTEND for the January 18 all-day event.
+    # It must not appear as a DTSTART or as the out-of-window lunch event.
+    assert "DTSTART;VALUE=DATE:20260119" not in body
+    assert "SUMMARY:Lunch: Outside rolling window" not in body
+    assert body.count("BEGIN:VEVENT") == 3
 
 
 def test_breakfast_and_lunch_feeds_filter_independently():
@@ -194,7 +197,6 @@ def test_feed_links_include_all_18_and_use_https_external_url():
     assert all(url.startswith("https://menus.example.org/api/linq_shelley/calendar/") for _, url in links)
 
 
-
 @pytest.mark.asyncio
 async def test_feed_endpoint_requires_https_external_url():
     view = CalendarFeedView(
@@ -207,7 +209,6 @@ async def test_feed_endpoint_requires_https_external_url():
     response = await view.get(SimpleNamespace(headers={}), "valid-looking-token")
 
     assert response.status == 503
-
 
 
 def test_feed_links_are_relative_when_https_external_url_is_not_configured():
