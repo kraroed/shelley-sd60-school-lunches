@@ -132,3 +132,56 @@ def test_feed_manager_tokens_are_isolated_to_one_school_feed():
     assert rendered is not None
     assert "SUMMARY:Breakfast: Pancakes" in rendered[0]
     assert manager.render("another-token") is None
+
+
+class _MemoryStore:
+    def __init__(self):
+        self.data = None
+
+    async def async_load(self):
+        return self.data
+
+    async def async_save(self, data):
+        self.data = data
+
+
+async def test_feed_tokens_are_persisted_and_rotation_revokes_old_urls():
+    from custom_components.linq_shelley.const import SCHOOLS
+    from custom_components.linq_shelley.feeds import FEED_TYPES
+
+    manager = object.__new__(CalendarFeedManager)
+    manager.store = _MemoryStore()
+    manager.tokens = {}
+
+    await manager.async_load()
+    first_tokens = set(manager.tokens.values())
+
+    assert len(manager.tokens) == len(SCHOOLS) * len(FEED_TYPES) == 18
+    assert len(first_tokens) == 18
+    assert manager.store.data["tokens"] == manager.tokens
+
+    await manager.async_rotate_tokens()
+
+    assert len(manager.tokens) == 18
+    assert first_tokens.isdisjoint(manager.tokens.values())
+    assert manager.store.data["tokens"] == manager.tokens
+
+
+def test_feed_links_include_all_18_and_use_https_external_url():
+    from custom_components.linq_shelley.const import SCHOOLS
+    from custom_components.linq_shelley.feeds import FEED_TYPES
+
+    manager = object.__new__(CalendarFeedManager)
+    manager.hass = SimpleNamespace(
+        config=SimpleNamespace(external_url="https://menus.example.org")
+    )
+    manager.tokens = {
+        feed_id(school_id, feed_type): f"token-{school_id}-{feed_type}-long-enough"
+        for school_id in SCHOOLS
+        for feed_type in FEED_TYPES
+    }
+
+    links = manager.feed_links()
+
+    assert len(links) == 18
+    assert all(url.startswith("https://menus.example.org/api/linq_shelley/calendar/") for _, url in links)
