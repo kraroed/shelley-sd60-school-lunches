@@ -7,11 +7,13 @@ import pytest
 
 from custom_components.linq_shelley.feeds import (
     CalendarFeedManager,
+    CalendarFeedView,
     escape_ical_text,
     feed_id,
     fold_ical_line,
     serialize_calendar,
 )
+from custom_components.linq_shelley.const import DOMAIN
 
 
 def _menus():
@@ -188,3 +190,18 @@ def test_feed_links_include_all_18_and_use_https_external_url():
 
     assert len(links) == 18
     assert all(url.startswith("https://menus.example.org/api/linq_shelley/calendar/") for _, url in links)
+
+
+
+@pytest.mark.asyncio
+async def test_feed_endpoint_requires_https_external_url():
+    view = CalendarFeedView(
+        SimpleNamespace(
+            data={DOMAIN: {"feed_manager": object()}},
+            config=SimpleNamespace(external_url=None),
+        )
+    )
+
+    response = await view.get(SimpleNamespace(headers={}), "valid-looking-token")
+
+    assert response.status == 503
