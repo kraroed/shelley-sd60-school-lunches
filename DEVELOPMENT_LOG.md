@@ -37,6 +37,20 @@ This log records meaningful implementation, research, validation, and project-ma
 - Started documentation governance work on branch `docs/project-governance-baseline`.
 - No integration runtime code or released version changed in this work cycle.
 
+## 2026-12-30/31 — Native shareable calendar feed implementation
+
+- Implemented dual-meal parsing in each existing school coordinator using one LINQ request per polling cycle. Legacy configured-meal coordinator data and lunch menu-group behavior remain available to existing sensors.
+- Added the complementary meal calendar for each school, bringing the integration to 12 meal-specific calendars while retaining the configured-meal unique IDs.
+- Added RFC 5545 feed serialization with 14-day local-date windows, all-day events, stable UIDs, escaped text, UTF-8-safe line folding, and source-content-based DTSTAMP/LAST-MODIFIED values.
+- Added 18 independently tokenized feed URLs, stored with Home Assistant private storage permissions. The public HTTP view is read-only, rejects unknown tokens, requires an HTTPS external URL, and marks stale snapshots in a response header.
+- Added an authenticated options flow to display all links and rotate/revoke all 18 URLs. The options flow uses the current Home Assistant options-flow entry property (no deprecated config-entry assignment).
+- Added tests for dual-meal single-request parsing, complementary calendars, stable event UIDs, feed filtering, date window, RFC escaping/folding, token persistence/rotation, link count, and HTTPS gating.
+- Updated README, unreleased changelog, roadmap, task checklist, and architecture document.
+- Draft feature PR #3 is open and unmerged, targeting main and stacked on draft governance PR #2.
+- CI is running on the feature PR head; no result is claimed until exact-head checks finish.
+- Physical Home Assistant and external calendar-client validation have not yet occurred.
+- No release or merge was performed.
+
 ## Entry template
 
 ### YYYY-MM-DD — Short title
