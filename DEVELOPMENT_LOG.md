@@ -1,5 +1,16 @@
 # Development Log
 
+## 2026-12-30 — Exact-head translation fix passes; prepare corrected prerelease candidate
+
+- Confirmed PR #3 feature head `3e62ba39faf148f2f0c16cd54417c550e3e4b0cf` through exact-head workflow [52890047141](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890047141).
+- Both jobs completed successfully: Python compile and full pytest suite passed; HACS validation passed.
+- Prepared corrected opt-in prerelease candidate `1.6.0b2` by updating the integration manifest, changelog, README, current status, checklist, and this log. The candidate includes `translations/en.json` and the parity regression test.
+- The version-bumped final candidate commit still requires its own exact-head CI run.
+- No Git tag or GitHub release has been created. User authorization for `1.6.0b1` does not authorize publication of `1.6.0b2`; wait for explicit authorization.
+- Installed HA version remains `1.6.0b1`; the corrected options flow has not yet been physically verified on the user's iPhone.
+- No feed bearer tokens were rotated, revoked, or disclosed. PR #2 and PR #3 remain open, draft, and unmerged.
+
+
 ## 2026-12-30 — Diagnose and fix blank options-flow UI
 
 - Reproduced the reported behavior from the user's observations: blank Configure menu labels and a feed-link form that showed only the Done checkbox, with no description or URLs.
