@@ -1,5 +1,14 @@
 # Development Log
 
+## 2026-12-31 — Grouped calendar description exact-head CI passes
+
+- Exact PR #3 head `86f235ab2c353b18e3fb7763680c1599d87084fb` passed workflow [52905218482](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52905218482).
+- HACS validation passed; Python compilation passed; the full test suite passed.
+- The passing run includes the grouped-description ordering tests and corrected iCalendar line-unfolding assertion.
+- PR #3 remains open, draft, and unmerged. The user's installed integration remains `1.6.0b2`; grouped formatting has not been released or installed.
+- Physical verification of bold-heading rendering in the user's calendar client remains outstanding. No feed tokens or URLs were changed or rotated. No release or merge was performed.
+
+
 ## 2026-12-30 — Grouped calendar menu descriptions
 
 - User physically validated one Shelley High School feed in a calendar client and requested that menu choices precede their items, with bold headings.
