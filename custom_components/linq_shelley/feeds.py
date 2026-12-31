@@ -33,9 +33,9 @@ def escape_ical_text(value: str) -> str:
     """Escape a TEXT value according to RFC 5545."""
     return (
         value.replace("\\", "\\\\")
-        .replace("\r\\n", "\\n")
+        .replace("\r\n", "\n")
+        .replace("\r", "\n")
         .replace("\n", "\\n")
-        .replace("\r", "\\n")
         .replace(";", "\\;")
         .replace(",", "\\,")
     )
@@ -193,8 +193,10 @@ class CalendarFeedManager:
             return None
         school_id, feed_type = matched_feed.split(":", 1)
         coordinator = self.coordinators.get(school_id)
-        if coordinator is None or coordinator.data is None:
+        if coordinator is None:
             return None
+        if coordinator.data is None:
+            return ("", True)
         menus = getattr(coordinator, "menus", None)
         if not isinstance(menus, dict):
             menus = {coordinator.meal: coordinator.data}
@@ -231,6 +233,8 @@ class CalendarFeedView(HomeAssistantView):
         if rendered is None:
             return web.Response(status=404, text="Calendar feed not found")
         body, stale = rendered
+        if not body:
+            return web.Response(status=503, text="Menu data has not been retrieved yet")
         etag = hashlib.sha256(body.encode("utf-8")).hexdigest()
         if request.headers.get("If-None-Match", "").strip('"') == etag:
             return web.Response(status=304, headers={"ETag": f'"{etag}"'})
