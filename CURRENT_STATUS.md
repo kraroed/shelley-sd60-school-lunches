@@ -1,5 +1,14 @@
 # Current Status
 
+## Prepared prerelease candidate — 1.6.0b3 (2026-12-30)
+
+- User authorized preparation of a 1.6.0b3 candidate for review; this is not authorization to publish it.
+- Updated `custom_components/linq_shelley/manifest.json` to version `1.6.0b3` and promoted the grouped calendar-description change into the dedicated 1.6.0b3 changelog section.
+- Candidate includes ordered group headings and items, Shared Items last, preservation of ungrouped items, and best-effort bold HTML headings with standard plain-text fallback.
+- Previous implementation and documentation heads passed exact-head CI runs [52905218482](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52905218482) and [52907929590](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52907929590). The new version-bumped candidate still requires its own exact-head CI.
+- Installed Home Assistant remains on published prerelease `1.6.0b2`. Grouped-description rendering is not yet physically verified.
+- No tag or GitHub release has been created; PR #2 and PR #3 remain open, draft, and unmerged. No feed tokens or URLs were rotated, revoked, or disclosed.
+
 _Last reconciled: 2026-12-31_
 
 
