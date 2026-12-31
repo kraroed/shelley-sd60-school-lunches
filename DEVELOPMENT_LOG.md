@@ -1,3 +1,12 @@
+## 2026-12-31 — Repository refresh and remaining validation clarified
+
+- Refreshed live GitHub state. Feature branch `feature/native-shareable-calendar-feeds` is at `f7019209938936686d8bdbdc9977a45e0a125a92`; exact-head workflow [52921360723](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52921360723) completed successfully. Python compilation/full pytest and HACS validation jobs both passed.
+- Verified prerelease `1.6.0b4` remains published as a prerelease with release target `release/1.6.0b4`; that branch still points to exact candidate `ffece4a63cfa7f06778d15230783fecf80bd50e1`.
+- Verified PR #2 and PR #3 remain open, draft, and unmerged, both targeting `main`. No merge or stable release was performed.
+- User reports no known upcoming school-menu correction. Menu-correction propagation is therefore deferred until a natural correction occurs; do not alter live school data to force the test. On a future correction, compare Home Assistant data, feed description, stable event UID, and Apple Calendar refresh.
+- The remaining 17 feed variants are untested but optional; the user previously reported Shelley High School was the only active subscription.
+- No runtime code or release metadata changed in this review. No bearer URLs or tokens were accessed or recorded.
+
 ## 2026-12-31 — 1.6.0b4 rotation and Apple Calendar replacement physically validated
 
 - **Release:** Refreshed live GitHub state. Prerelease `1.6.0b4` is published, targets temporary branch `release/1.6.0b4`, and points to exact candidate commit `ffece4a63cfa7f06778d15230783fecf80bd50e1`. Exact-head workflow [52916833862](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52916833862) passed Python compilation, full pytest, and HACS validation.
