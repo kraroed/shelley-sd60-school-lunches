@@ -80,6 +80,9 @@ class CalendarFeedOptionsFlow(config_entries.OptionsFlow):
         )
 
     async def async_step_show_feeds(self, user_input: dict | None = None):
+        if user_input is not None:
+            return self.async_abort(reason="done")
+
         manager: CalendarFeedManager | None = self.hass.data.get(DOMAIN, {}).get("feed_manager")
         if manager is None:
             return self.async_abort(reason="feeds_unavailable")
@@ -99,7 +102,11 @@ class CalendarFeedOptionsFlow(config_entries.OptionsFlow):
             )
         return self.async_show_form(
             step_id="show_feeds",
-            data_schema=vol.Schema({}),
+            data_schema=vol.Schema(
+                {
+                    vol.Required("done", default=True): bool,
+                }
+            ),
             description_placeholders={"feeds": "\n\n".join(lines)},
         )
 
