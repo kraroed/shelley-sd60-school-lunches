@@ -42,6 +42,7 @@ async def test_coordinator_parses_both_meals_from_one_request():
     coordinator.school_name = "Dean Goodsell Elementary"
     coordinator.meal = "Lunch"
     coordinator.menus = {}
+    coordinator.last_successful_update = None
     coordinator.menu_groups = {}
     coordinator.menu_groups_by_meal = {}
 
