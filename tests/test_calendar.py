@@ -33,6 +33,7 @@ async def test_calendar_returns_all_day_events_only_for_days_with_menu():
     assert events[0].end.isoformat() == "2026-10-27"
     assert events[0].description == "• Pizza\n• Fruit"
     assert events[0].location == "Shelley High School"
+    assert events[0].uid == "shelley_high-lunch-20261026@linq-shelley"
     assert events[1].summary == "Lunch: Pasta"
 
 
