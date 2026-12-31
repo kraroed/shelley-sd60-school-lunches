@@ -24,13 +24,14 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 ## Automated quality and compatibility
 
 - [ ] Keep parser/API/calendar regression tests aligned with observed payload behavior.
-- [ ] Add tests for every accepted new feature and bug fix.
+- [x] Add tests for accepted feature behavior and the date-window boundary regression.
 - [ ] Check Home Assistant API/deprecation compatibility before using newer platform features.
 - [ ] Confirm the Lovelace card remains compatible with entity states and attributes.
-- [x] Python compilation passed on feature head `0e49783fd69f9294a0d13e458d0ebd9f47913275`.
-- [ ] Full pytest suite passes on the corrected feature head.
-- [x] HACS validation passed on feature head `0e49783fd69f9294a0d13e458d0ebd9f47913275`.
-- [ ] Verify exact-HEAD GitHub Actions results before declaring the CI gate passed.
+- [x] Python compilation passed on commit `993c2b479dbc741ba5b5ae368c7d24b0379e7118`.
+- [x] Full pytest suite passed on commit `993c2b479dbc741ba5b5ae368c7d24b0379e7118`.
+- [x] HACS validation passed on commit `993c2b479dbc741ba5b5ae368c7d24b0379e7118`.
+- [x] Exact-head workflow [52879257585](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879257585) passed all jobs on that code/test commit.
+- [ ] Confirm workflow state for the subsequent documentation-only commits; no runtime or test code changed after the passing commit.
 
 ## Shareable meal-calendar feature — accepted design
 
@@ -57,9 +58,8 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [x] Persist 18 independent tokens with private storage and support revocation/rotation.
 - [x] Provide authenticated options-flow display of share links; do not expose tokens in recorder-persisted entity state.
 - [x] Add parser, calendar, feed, token, and serialization regression tests.
-- [x] Diagnose the initial CI date-boundary assertion as a test defect: exclusive DTEND on January 19 is valid for an in-window January 18 event.
-- [x] Correct the test to distinguish DTSTART from exclusive DTEND and verify three expected events.
-- [ ] Pass exact-head CI on the corrected feature head `a88a7968f1944c934747ebf908954f1a4af2bcb5`.
+- [x] Diagnose and correct the initial CI test's exclusive all-day DTEND boundary assertion.
+- [x] Pass exact-head compile, full pytest, and HACS validation on commit `993c2b479dbc741ba5b5ae368c7d24b0379e7118`.
 - [ ] Complete physical Home Assistant install/update and external HTTPS tests.
 - [ ] Validate subscription and menu correction behavior in Google Calendar and Apple Calendar.
 - [x] Update README, unreleased changelog, roadmap, architecture, and task documentation.
