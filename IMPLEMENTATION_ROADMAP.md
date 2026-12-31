@@ -47,8 +47,7 @@ Do not implement these candidates until the user has clarified which outcomes ma
 
 ## Decision log
 
-No new feature proposal has been approved at the initial 2026-12-30 baseline. Awaiting the user's ideas and priorities.
-
+The shareable meal-calendar proposal below is the first feature approved after the initial 2026-12-30 governance baseline. Other candidate areas remain unapproved.
 
 ## Accepted direction — Per-school shareable meal calendars
 
@@ -56,12 +55,12 @@ No new feature proposal has been approved at the initial 2026-12-30 baseline. Aw
 
 - **User problem / benefit:** Allow parents, caregivers, and other family members who do not use Home Assistant to follow each school's upcoming breakfast and lunch menus.
 - **Expected behavior:** Provide 18 independently subscribable feeds: for each of six schools, one combined breakfast-and-lunch feed, one breakfast-only feed, and one lunch-only feed. Maintain them from the same LINQ response data, targeting a rolling 14-day horizon subject to actual source availability.
-- **Target surface:** Integration calendar export and optionally Google Calendar synchronization; user-facing setup and sharing documentation.
+- **Target surface:** Native integration calendar export and user-facing setup/sharing documentation. Direct Google Calendar API synchronization is deferred.
 - **Required source data:** Parsed school/date/meal/menu items and any verified menu-group details already obtained by the coordinator.
-- **Evidence that the source supports it:** Existing integration sensors and calendar entities already represent school menu data. Live availability and completeness across all six schools still require verification.
+- **Evidence that the source supports it:** Existing integration sensors and calendar entities represent school menu data. Live availability and completeness across all six schools still require verification.
 - **Compatibility impact:** Preserve existing Home Assistant calendar entities and entity IDs. Treat external feeds/calendars as an additive feature.
-- **Privacy and safety considerations:** Public iCalendar links are bearer links: anyone who obtains a link may be able to read its feed. Use unguessable per-school tokens, HTTPS, token rotation/revocation, and avoid embedding private household data. Google API access requires explicit user OAuth authorization and carefully scoped permissions.
-- **Failure/degraded behavior:** Retain last known good events where appropriate, indicate stale data in feed metadata or diagnostics where supported, and never silently turn API failure into an empty valid menu. Ensure expired events are removed and menu changes update stable event identities rather than creating duplicates.
+- **Privacy and safety considerations:** Public iCalendar links are bearer links: anyone who obtains a link may be able to read its feed. Use unguessable per-feed tokens, HTTPS, token rotation/revocation, and avoid embedding private household data.
+- **Failure/degraded behavior:** Retain last known good events where appropriate, indicate stale data in response metadata, and never silently turn API failure into a new empty snapshot. Ensure expired events are removed and menu changes update stable event identities rather than creating duplicates.
 - **Acceptance criteria:**
   1. Each of the six schools has three separate exports: combined breakfast/lunch, breakfast-only, and lunch-only (18 feeds total).
   2. Each feed covers the next 14 calendar days where LINQ provides data.
@@ -71,23 +70,25 @@ No new feature proposal has been approved at the initial 2026-12-30 baseline. Aw
   6. Feed access can be revoked/rotated without exposing Home Assistant credentials.
   7. A non-Home-Assistant user can subscribe and receive updates through a supported calendar client.
   8. API failures, missing menu data, and confirmed no-menu days remain distinguishable.
-  9. Tests cover serialization, stable UIDs, escaping/time zones, updates, deletions, rolling dates, and access control.
+  9. Tests cover serialization, stable UIDs, escaping, date boundaries, updates, rolling dates, and access control.
 - **Automated tests:** Unit tests for event generation and iCalendar serialization; integration tests for feed access and synchronization; regression tests for menu edits, no-menu dates, API failures, and rolling date boundaries.
 - **Home Assistant validation:** Verify external HTTPS reachability and subscription from Google Calendar and Apple Calendar using accounts/devices that do not have Home Assistant access.
 - **Decision:** User approved native Shelley-managed iCalendar feeds as phase one. Direct Google Calendar API synchronization is deferred as an optional future phase. The 18-feed requirement is confirmed.
 
 ### Approved phase-one architecture
 
-1. **Native Shelley-managed iCalendar feeds — approved:** Publish 18 independently subscribable read-only `.ics` URLs from one integration HTTP view. Each URL has its own cryptographically random bearer token, and the token maps to exactly one fixed school/feed combination. Store tokens with Home Assistant's storage helper; rotate tokens through the authenticated integration options flow. Show links only in that administrator-facing flow, not as entity attributes or recorder-persisted states.
-2. **External access:** Use Home Assistant's configured external URL when available. Sharing requires public HTTPS reachability. If external URL configuration is absent, show relative paths and explain the prerequisite rather than presenting a misleading local-only URL as shareable.
-3. **Feed generation:** Generate RFC 5545 all-day events on demand from the existing coordinator snapshots, with stable UIDs derived from school, meal, and date. Combined feeds include both meals; filtered feeds include one meal. Target the next 14 local calendar days, constrained by actual LINQ data.
-4. **Dual-meal source data:** Each of the six existing coordinators continues one LINQ request per polling cycle but parses both Breakfast and Lunch. Keep the legacy selected-meal data and menu-group behavior unchanged. Add the complementary meal calendar entity while preserving existing unique IDs.
-5. **Direct Google Calendar API synchronization — deferred:** No OAuth client, scopes, or Google API writes in phase one. Consider only as a separately approved future phase.
+1. **Native Shelley-managed iCalendar feeds:** Publish 18 independently subscribable read-only `.ics` URLs from one integration HTTP view. Each URL has its own cryptographically random bearer token, and the token maps to exactly one fixed school/feed combination. Store tokens with Home Assistant's private storage helper; rotate tokens through the authenticated integration options flow. Show links only in that administrator-facing flow, not as entity attributes or recorder-persisted states.
+2. **External access:** Use Home Assistant's configured external URL when it is HTTPS. Sharing requires public HTTPS reachability. If no HTTPS external URL is configured, show relative paths and explain the prerequisite rather than presenting a misleading local-only URL as shareable.
+3. **Feed generation:** Generate RFC 5545 all-day events on demand from existing coordinator snapshots, with stable UIDs derived from school, meal, and date. Combined feeds include both meals; filtered feeds include one meal. Target the next 14 local calendar days, constrained by actual LINQ data.
+4. **Dual-meal source data:** Each of the six existing coordinators continues one LINQ request per polling cycle but parses both Breakfast and Lunch. Keep legacy selected-meal data and menu-group behavior unchanged. Add the complementary meal calendar entity while preserving existing unique IDs.
+5. **Direct Google Calendar API synchronization — deferred:** No OAuth client, scopes, or Google API writes in phase one. Consider only as a separately approved future feature.
 
-A Home Assistant iCalendar API integration exists and can expose selected Home Assistant calendar entities as iCalendar feeds. Its current documented behavior is one feed URL per config entry; each entry can include selected calendars, uses a secret URL, supports secret rotation, and falls back to last successful event snapshots when a source becomes unavailable. It returns HTTP 503 if a selected source has never produced a successful snapshot. The documented feed window is four weeks of history and 52 weeks ahead, so it does not itself enforce our desired 14-day window. It is a promising reuse option, but 18 feeds would require 18 feed config entries and must be tested for acceptable usability and performance.
+### Implementation and validation status
 
-**Current integration architecture constraint:** the Shelley integration config flow currently selects exactly one meal (`Breakfast` or `Lunch`) and sets the district ID as the unique config-entry ID, preventing a second config entry for the other meal. Each existing config entry creates six calendar entities, one per school, for the selected meal. To support 18 feeds without duplicate LINQ requests, evaluate refactoring each school's coordinator to parse both meal types from one response, while preserving existing sensor/calendar unique IDs and entity compatibility. The intended source entities would be 12 meal-specific calendars (six schools × two meals); each combined feed selects the two calendars for one school, while breakfast/lunch feeds select the corresponding single calendar.
-
-**Delivery decision still open:** the user's selection of 18 feed types does not yet confirm whether direct Google Calendar API synchronization is also desired. Recommended sequence is portable iCalendar feeds first, with direct Google synchronization considered as a separate optional phase. Google Calendar's “From URL” workflow requires a public calendar URL; Google documents that adding a URL subscription is done in its web UI, not its mobile app. Feed refresh timing is controlled by the receiving calendar service, not by this integration.
-
-Implementation is authorized under `CALENDAR_FEED_ARCHITECTURE.md`. No direct Google OAuth client or Google calendar synchronization is in phase-one scope.
+- Runtime implementation is present on `feature/native-shareable-calendar-feeds` and is proposed in draft PR #3.
+- The implementation adds dual-meal parsing, six complementary calendar entities, 18 token-isolated feeds, an authenticated options flow, token rotation, and RFC 5545 serialization.
+- Initial feature CI run [52878702067](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52878702067) found one faulty test assertion about an exclusive all-day event end date; Python compilation and HACS validation passed, and 41 other tests passed.
+- The test assertion was corrected to distinguish the in-window January 18 event's exclusive January 19 `DTEND` from an out-of-window January 19 `DTSTART`.
+- The corrected feature head must pass exact-head CI before the automated gate is complete.
+- Physical Home Assistant installation, public HTTPS reachability, Google Calendar/Apple Calendar subscriptions, menu-correction propagation, and token revocation remain unverified acceptance gates.
+- No release version bump, merge, or release is authorized by this roadmap entry.
