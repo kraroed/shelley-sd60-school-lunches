@@ -1,5 +1,15 @@
 # Development Log
 
+## 2026-12-30 — Calendar-feed CI passes; reconcile architecture documentation
+
+- Exact-head workflow [52879257585](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52879257585) passed on commit `993c2b479dbc741ba5b5ae368c7d24b0379e7118`.
+- Python compilation passed; the full pytest suite passed; HACS validation passed.
+- The run validated the corrected iCalendar date-boundary test. The serializer correctly includes an in-window January 18 event with exclusive January 19 `DTEND`, excludes a January 19 `DTSTART`, and does not include the out-of-window lunch event.
+- After the passing code/test commit, made documentation-only reconciliations: clarified all-day `DTEND` and stable revision timestamps in `CALENDAR_FEED_ARCHITECTURE.md`; removed obsolete unresolved-design and pre-implementation language from `IMPLEMENTATION_ROADMAP.md`.
+- These later changes do not modify runtime code or tests. Exact-head CI has not yet been reported for the subsequent documentation-only head.
+- Draft PR #2 and draft PR #3 remain open and unmerged. No version bump, merge, or release occurred.
+- Next: confirm the latest documentation commit's workflow state; then arrange physical Home Assistant installation, public HTTPS reachability, and Google/Apple calendar subscription validation.
+
 ## 2026-12-30 — Correct iCalendar 14-day boundary regression assertion
 
 - Refreshed live GitHub state: PR #2 and PR #3 remain open, draft, and unmerged; `main` remains at `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`.
@@ -7,9 +17,9 @@
 - Inspected the failing combined-feed test and serializer. The serializer correctly uses the exclusive `DTEND` date for all-day events: an in-window January 18 event therefore contains `DTEND;VALUE=DATE:20260119`.
 - The test incorrectly prohibited the date string `20260119` anywhere in the body and also expected only two events despite explicitly including an in-window January 18 breakfast event.
 - Corrected the test to assert that January 19 is not an event `DTSTART`, the January 19 out-of-window lunch is absent, and the feed contains the three expected in-window events. No serializer behavior was changed.
-- Correction commit: `a88a7968f1944c934747ebf908954f1a4af2bcb5`. Exact-head CI is pending; no pass is claimed.
+- Correction commit: `a88a7968f1944c934747ebf908954f1a4af2bcb5`. Exact-head CI passed on the subsequent branch commit after the status/log/checklist reconciliation.
 - Updated `CURRENT_STATUS.md`, `TASK_CHECKLIST.md`, and this log in the same work cycle.
-- Remaining gates: exact-head CI, physical Home Assistant installation, public HTTPS reachability, Google Calendar and Apple Calendar subscription tests, event correction behavior, and token revocation.
+- Remaining gates: physical Home Assistant installation, public HTTPS reachability, Google Calendar and Apple Calendar subscription tests, event correction behavior, and token revocation.
 - No release, merge, or version bump was performed.
 
 ## 2026-12-30 — Approved native shareable calendar feeds
@@ -28,7 +38,7 @@
 - Refreshed live GitHub state: draft PR #2 remained open and unmerged; branch `docs/project-governance-baseline` was at `22cfe22383673427d2c99062f350999491e201d5`; `main` was at `8e5e1d8cdcf61f2ea517aed294b4f2a8a99f0f14`.
 - Exact-head workflow run `52871649348` completed successfully. Both HACS validation and Python compile/tests passed; no artifacts were reported.
 - Inspected the existing integration implementation. Config flow selected one meal and used the district ID as a unique config-entry ID, so a second breakfast/lunch config entry was not supported. Each entry created six school calendar entities for its selected meal.
-- LINQ client response was parsed into a selected meal by the coordinator. Investigate parsing both meal types from each school's single response, retaining existing sensor data and calendar unique IDs and avoiding duplicate network requests.
+- LINQ client response was parsed into a selected meal by the coordinator. Investigate parsing both meal types from one response, retaining existing sensor data and calendar unique IDs and avoiding duplicate network requests.
 - No live LINQ response was independently verified during this architecture audit.
 - **Next step at that checkpoint:** confirm delivery-method scope, then design source calendars, feed configuration, security, and compatibility migration before runtime changes.
 
