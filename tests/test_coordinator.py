@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from custom_components.linq_shelley.coordinator import LinqCoordinator
 
 
@@ -33,6 +35,7 @@ class _FakeClient:
         }
 
 
+@pytest.mark.asyncio
 async def test_coordinator_parses_both_meals_from_one_request():
     coordinator = object.__new__(LinqCoordinator)
     coordinator.client = _FakeClient()
