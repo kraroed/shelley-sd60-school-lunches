@@ -4,7 +4,7 @@ from datetime import date, datetime, timedelta, timezone
 import hashlib
 import secrets
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 from aiohttp import web
 from homeassistant.components.http import HomeAssistantView
@@ -173,6 +173,8 @@ class CalendarFeedManager:
     def feed_links(self) -> list[tuple[str, str]]:
         """Return administrator-facing links, preferring the configured external URL."""
         base_url = self.hass.config.external_url
+        if not base_url or urlsplit(base_url).scheme.lower() != "https":
+            base_url = None
         links: list[tuple[str, str]] = []
         for school_id, school in SCHOOLS.items():
             for feed_type in FEED_TYPES:
