@@ -44,6 +44,8 @@ The feed is intended for public school-menu information. Nevertheless, bearer UR
 - Combined feeds include breakfast and lunch events; filtered feeds include only the selected meal.
 - Include the school name in the location and a clear meal label in the summary.
 - Include all available menu items in the description.
+- When LINQ menu groups are available, list named choices first in this order: Main Menu, Hot n Ready, Grab N Go, Second Line (if present), then Shared Items. List each group's items beneath its heading; retain any source items not represented in a group under Other Items.
+- Keep the RFC 5545 `DESCRIPTION` plain-text and add a best-effort HTML `X-ALT-DESC;FMTTYPE=text/html` with bold headings. Clients that ignore this non-standard extension still receive the complete ordered plain-text description; rich formatting is not guaranteed across providers.
 - Escape backslashes, commas, semicolons, and line breaks; fold content lines at the RFC 5545 octet limit without splitting UTF-8 characters.
 - Set `DTSTART;VALUE=DATE` to the menu date and `DTEND;VALUE=DATE` to the exclusive next date, as required for all-day events.
 - Return `Content-Type: text/calendar; charset=utf-8` and a short cache lifetime.
