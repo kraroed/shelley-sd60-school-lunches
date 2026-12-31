@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta, timezone
 import hashlib
+import html
 import secrets
 from typing import Any
 from urllib.parse import quote, urlsplit
@@ -99,34 +100,80 @@ def serialize_calendar(
 
     for event_date, meal, items, groups in sorted(events, key=lambda event: (event[0], event[1])):
         summary = f"{meal}: {items[0]}"
-        description_lines = list(items)
-        if groups:
-            group_lines = [
-                f"{group}: {', '.join(group_items)}"
-                for group, group_items in groups.items()
-                if group_items
-            ]
-            if group_lines:
-                description_lines.extend(["", *group_lines])
-        description = "\n".join(description_lines)
+        description, html_description = _format_menu_description(items, groups)
         uid = f"{school_id}-{meal.lower()}-{event_date:%Y%m%d}@linq-shelley"
-        lines.extend(
+        event_lines = [
+            "BEGIN:VEVENT",
+            f"UID:{uid}",
+            f"DTSTAMP:{stamp}",
+            f"LAST-MODIFIED:{stamp}",
+            f"DTSTART;VALUE=DATE:{event_date:%Y%m%d}",
+            f"DTEND;VALUE=DATE:{event_date + timedelta(days=1):%Y%m%d}",
+            f"SUMMARY:{escape_ical_text(summary)}",
+            f"DESCRIPTION:{escape_ical_text(description)}",
+        ]
+        if html_description is not None:
+            # Best-effort rich description for clients that support X-ALT-DESC.
+            # Keep DESCRIPTION as the standards-based plain-text fallback.
+            event_lines.append(
+                f"X-ALT-DESC;FMTTYPE=text/html:{escape_ical_text(html_description)}"
+            )
+        event_lines.extend(
             [
-                "BEGIN:VEVENT",
-                f"UID:{uid}",
-                f"DTSTAMP:{stamp}",
-                f"LAST-MODIFIED:{stamp}",
-                f"DTSTART;VALUE=DATE:{event_date:%Y%m%d}",
-                f"DTEND;VALUE=DATE:{event_date + timedelta(days=1):%Y%m%d}",
-                f"SUMMARY:{escape_ical_text(summary)}",
-                f"DESCRIPTION:{escape_ical_text(description)}",
                 f"LOCATION:{escape_ical_text(school_name)}",
                 "END:VEVENT",
             ]
         )
+        lines.extend(event_lines)
 
     lines.append("END:VCALENDAR")
     return "\r\n".join(fold_ical_line(line) for line in lines) + "\r\n"
+
+
+def _format_menu_description(
+    items: list[str], groups: dict[str, list[str]]
+) -> tuple[str, str | None]:
+    """Format grouped choices first, keeping shared items last and all items visible."""
+    available_groups = {
+        name: list(dict.fromkeys(item for item in group_items if item))
+        for name, group_items in groups.items()
+        if isinstance(group_items, list) and group_items
+    }
+    available_groups = {name: values for name, values in available_groups.items() if values}
+    if not available_groups:
+        return "\\n".join(items), None
+
+    preferred_order = ("Main Menu", "Hot n Ready", "Grab N Go", "Second Line")
+    ordered_names = [name for name in preferred_order if name in available_groups]
+    ordered_names.extend(
+        name for name in available_groups
+        if name not in preferred_order and name != "Shared Items"
+    )
+    if "Shared Items" in available_groups:
+        ordered_names.append("Shared Items")
+
+    plain_lines: list[str] = []
+    html_lines: list[str] = []
+    included: set[str] = set()
+    for name in ordered_names:
+        group_items = available_groups[name]
+        plain_lines.append(f"{name}:")
+        html_lines.append(f"<strong>{html.escape(name)}</strong>")
+        for item in group_items:
+            plain_lines.append(f"• {item}")
+            html_lines.append(f"• {html.escape(item, quote=True)}")
+            included.add(item)
+
+    # Preserve any source items that LINQ did not assign to a named group.
+    ungrouped = [item for item in items if item and item not in included]
+    if ungrouped:
+        plain_lines.append("Other Items:")
+        html_lines.append("<strong>Other Items</strong>")
+        plain_lines.extend(f"• {item}" for item in ungrouped)
+        html_lines.extend(f"• {html.escape(item, quote=True)}" for item in ungrouped)
+
+    html_description = "<html><body>" + "<br>".join(html_lines) + "</body></html>"
+    return "\\n".join(plain_lines), html_description
 
 
 class CalendarFeedManager:
