@@ -8,7 +8,7 @@
 - Add a regression test requiring the runtime English translation file to remain in parity with `strings.json`.
 - Retain the 1.6.0b1 calendar-feed functionality: 12 meal calendars and 18 independently tokenized iCalendar feeds.
 
-**Validation:** Exact-head workflow [52890047141](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890047141) passed on translation-fix feature head `3e62ba39faf148f2f0c16cd54417c550e3e4b0cf`. The version-bumped candidate still requires its own exact-head CI run. Physical iPhone options-flow verification, external HTTPS reachability, and calendar subscriptions remain outstanding. This candidate is not published; do not create a tag or GitHub release until explicitly authorized.
+**Validation:** Exact-head workflow [52890047141](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890047141) passed on translation-fix feature head `3e62ba39faf148f2f0c16cd54417c550e3e4b0cf`. The version-bumped candidate passed its own exact-head CI run [52890509112](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52890509112): Python compilation, full pytest suite, and HACS validation all passed. Physical iPhone options-flow verification, external HTTPS reachability, and calendar subscriptions remain outstanding. This candidate is not published; do not create a tag or GitHub release until explicitly authorized.
 
 
 ## 1.6.0b1 - 2026-12-30 (prerelease)
