@@ -243,6 +243,31 @@ async def test_feed_tokens_are_persisted_and_rotation_revokes_old_urls():
     assert manager.store.data["tokens"] == manager.tokens
 
 
+@pytest.mark.asyncio
+async def test_failed_token_rotation_keeps_existing_tokens_active():
+    class _FailingStore(_MemoryStore):
+        async def async_save(self, data):
+            raise OSError("simulated storage failure")
+
+    from custom_components.linq_shelley.const import SCHOOLS
+    from custom_components.linq_shelley.feeds import FEED_TYPES
+
+    old_tokens = {
+        feed_id(school_id, feed_type): f"existing-token-{school_id}-{feed_type}"
+        for school_id in SCHOOLS
+        for feed_type in FEED_TYPES
+    }
+    manager = object.__new__(CalendarFeedManager)
+    manager.store = _FailingStore()
+    manager.tokens = old_tokens.copy()
+
+    with pytest.raises(OSError, match="simulated storage failure"):
+        await manager.async_rotate_tokens()
+
+    assert manager.tokens == old_tokens
+    assert manager.store.data is None
+
+
 def test_feed_links_include_all_18_and_use_https_external_url():
     from custom_components.linq_shelley.const import SCHOOLS
     from custom_components.linq_shelley.feeds import FEED_TYPES
