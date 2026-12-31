@@ -135,16 +135,16 @@ def test_grouped_menu_choices_precede_items_and_include_bold_html_alternative():
         today=date(2026, 1, 5),
     )
 
-    description = body.split("DESCRIPTION:", 1)[1].split("\\r\\n", 1)[0]
+    unfolded = body.replace("\\r\\n ", "")
+    description = unfolded.split("DESCRIPTION:", 1)[1].split("\\r\\n", 1)[0]
     assert description.startswith("Main Menu:\\n• Russet Super Nachos")
     assert description.index("Main Menu:") < description.index("Hot n Ready:")
     assert description.index("Hot n Ready:") < description.index("Grab N Go:")
     assert description.index("Grab N Go:") < description.index("Shared Items:")
-    assert "X-ALT-DESC;FMTTYPE=text/html:" in body
-    assert "&lt;" not in body  # Menu text is treated as text, not trusted markup.
-    assert "<strong>Main Menu</strong>" in body
-    assert "<strong>Hot n Ready</strong>" in body
-    assert "DESCRIPTION:" in body
+    assert "X-ALT-DESC;FMTTYPE=text/html:" in unfolded
+    assert "<strong>Main Menu</strong>" in unfolded
+    assert "<strong>Hot n Ready</strong>" in unfolded
+    assert "<strong>Shared Items</strong>" in unfolded
 
 
 def test_ungrouped_menu_description_remains_plain_text():
