@@ -1,0 +1,249 @@
+from __future__ import annotations
+
+from datetime import date, datetime, timedelta, timezone
+import hashlib
+import secrets
+from typing import Any
+from urllib.parse import quote
+
+from aiohttp import web
+from homeassistant.components.http import HomeAssistantView
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.storage import Store
+from homeassistant.util import dt as dt_util
+
+from .const import DOMAIN, MEAL_BREAKFAST, MEAL_LUNCH, SCHOOLS
+
+STORAGE_VERSION = 1
+STORAGE_KEY = f"{DOMAIN}_calendar_feed_tokens"
+FEED_TYPES = ("combined", "breakfast", "lunch")
+FEED_MEALS = {
+    "combined": (MEAL_BREAKFAST, MEAL_LUNCH),
+    "breakfast": (MEAL_BREAKFAST,),
+    "lunch": (MEAL_LUNCH,),
+}
+
+
+def feed_id(school_id: str, feed_type: str) -> str:
+    """Return the stable internal identifier for a school feed."""
+    return f"{school_id}:{feed_type}"
+
+
+def escape_ical_text(value: str) -> str:
+    """Escape a TEXT value according to RFC 5545."""
+    return (
+        value.replace("\\", "\\\\")
+        .replace("\r\\n", "\\n")
+        .replace("\n", "\\n")
+        .replace("\r", "\\n")
+        .replace(";", "\\;")
+        .replace(",", "\\,")
+    )
+
+
+def fold_ical_line(line: str, limit: int = 75) -> str:
+    """Fold a content line at the RFC 5545 octet limit without splitting UTF-8."""
+    chunks: list[str] = []
+    current = ""
+    current_bytes = 0
+    for character in line:
+        char_bytes = len(character.encode("utf-8"))
+        if current and current_bytes + char_bytes > limit:
+            chunks.append(current)
+            current = " " + character
+            current_bytes = 1 + char_bytes
+        else:
+            current += character
+            current_bytes += char_bytes
+    chunks.append(current)
+    return "\r\n".join(chunks)
+
+
+def serialize_calendar(
+    calendar_name: str,
+    school_id: str,
+    school_name: str,
+    feed_type: str,
+    menus: dict[str, dict[str, list[str]]],
+    menu_groups: dict[str, dict[str, dict[str, list[str]]]] | None = None,
+    *,
+    today: date | None = None,
+    now: datetime | None = None,
+) -> str:
+    """Serialize one school's filtered menu snapshot as an RFC 5545 calendar."""
+    start_date = today or dt_util.now().date()
+    timestamp = now or datetime.now(timezone.utc)
+    stamp = timestamp.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    end_date = start_date + timedelta(days=14)
+    selected_meals = FEED_MEALS[feed_type]
+    lines = [
+        "BEGIN:VCALENDAR",
+        "PRODID:-//Shelley SD60 School Lunches//Calendar Feeds//EN",
+        "VERSION:2.0",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        f"X-WR-CALNAME:{escape_ical_text(calendar_name)}",
+    ]
+
+    events: list[tuple[date, str, list[str], dict[str, list[str]]]] = []
+    for meal in selected_meals:
+        meal_menu = menus.get(meal, {})
+        for day_key, items in meal_menu.items():
+            try:
+                event_date = date.fromisoformat(day_key)
+            except (TypeError, ValueError):
+                continue
+            if start_date <= event_date < end_date and items:
+                groups = (menu_groups or {}).get(meal, {}).get(day_key, {})
+                events.append((event_date, meal, items, groups))
+
+    for event_date, meal, items, groups in sorted(events, key=lambda event: (event[0], event[1])):
+        summary = f"{meal}: {items[0]}"
+        description_lines = list(items)
+        if groups:
+            group_lines = [
+                f"{group}: {', '.join(group_items)}"
+                for group, group_items in groups.items()
+                if group_items
+            ]
+            if group_lines:
+                description_lines.extend(["", *group_lines])
+        description = "\n".join(description_lines)
+        uid = f"{school_id}-{meal.lower()}-{event_date:%Y%m%d}@linq-shelley"
+        lines.extend(
+            [
+                "BEGIN:VEVENT",
+                f"UID:{uid}",
+                f"DTSTAMP:{stamp}",
+                f"DTSTART;VALUE=DATE:{event_date:%Y%m%d}",
+                f"DTEND;VALUE=DATE:{event_date + timedelta(days=1):%Y%m%d}",
+                f"SUMMARY:{escape_ical_text(summary)}",
+                f"DESCRIPTION:{escape_ical_text(description)}",
+                f"LOCATION:{escape_ical_text(school_name)}",
+                "END:VEVENT",
+            ]
+        )
+
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(fold_ical_line(line) for line in lines) + "\r\n"
+
+
+class CalendarFeedManager:
+    """Persist per-feed bearer tokens and render feeds from coordinator snapshots."""
+
+    def __init__(self, hass: HomeAssistant, coordinators: dict[str, Any]) -> None:
+        self.hass = hass
+        self.coordinators = coordinators
+        self.store = Store(hass, STORAGE_VERSION, STORAGE_KEY)
+        self.tokens: dict[str, str] = {}
+
+    async def async_load(self) -> None:
+        """Load tokens and create any missing feed tokens."""
+        stored = await self.store.async_load() or {}
+        tokens = stored.get("tokens", {})
+        if not isinstance(tokens, dict):
+            tokens = {}
+        self.tokens = {
+            key: value
+            for key, value in tokens.items()
+            if isinstance(key, str) and isinstance(value, str) and len(value) >= 32
+        }
+        changed = False
+        for school_id in SCHOOLS:
+            for feed_type in FEED_TYPES:
+                key = feed_id(school_id, feed_type)
+                if key not in self.tokens:
+                    self.tokens[key] = secrets.token_urlsafe(32)
+                    changed = True
+        if changed or self.tokens != tokens:
+            await self._async_save()
+
+    async def _async_save(self) -> None:
+        await self.store.async_save({"tokens": self.tokens})
+
+    async def async_rotate_tokens(self) -> None:
+        """Revoke every existing share URL and issue new independent tokens."""
+        self.tokens = {
+            feed_id(school_id, feed_type): secrets.token_urlsafe(32)
+            for school_id in SCHOOLS
+            for feed_type in FEED_TYPES
+        }
+        await self._async_save()
+
+    def feed_links(self) -> list[tuple[str, str]]:
+        """Return administrator-facing links, preferring the configured external URL."""
+        base_url = self.hass.config.external_url
+        links: list[tuple[str, str]] = []
+        for school_id, school in SCHOOLS.items():
+            for feed_type in FEED_TYPES:
+                key = feed_id(school_id, feed_type)
+                path = f"/api/{DOMAIN}/calendar/{quote(self.tokens[key], safe='')}"
+                url = f"{base_url.rstrip('/')}{path}" if base_url else path
+                label = f"{school['name']} — {feed_type.replace('_', ' ').title()}"
+                links.append((label, url))
+        return links
+
+    def render(self, token: str) -> tuple[str, bool] | None:
+        """Return the iCalendar body and stale-data flag for a valid token."""
+        matched_feed = next(
+            (key for key, known_token in self.tokens.items() if secrets.compare_digest(token, known_token)),
+            None,
+        )
+        if matched_feed is None:
+            return None
+        school_id, feed_type = matched_feed.split(":", 1)
+        coordinator = self.coordinators.get(school_id)
+        if coordinator is None or coordinator.data is None:
+            return None
+        menus = getattr(coordinator, "menus", None)
+        if not isinstance(menus, dict):
+            menus = {coordinator.meal: coordinator.data}
+        groups = getattr(coordinator, "menu_groups_by_meal", {})
+        school_name = SCHOOLS[school_id]["name"]
+        feed_name = f"{school_name} {feed_type.title()} Menu"
+        body = serialize_calendar(
+            feed_name,
+            school_id,
+            school_name,
+            feed_type,
+            menus,
+            groups,
+        )
+        return body, not coordinator.last_update_success
+
+
+class CalendarFeedView(HomeAssistantView):
+    """Read-only public iCalendar endpoint protected by a per-feed bearer URL."""
+
+    url = f"/api/{DOMAIN}/calendar/{{token}}"
+    name = f"api:{DOMAIN}:calendar_feed"
+    requires_auth = False
+
+    def __init__(self, hass: HomeAssistant) -> None:
+        self.hass = hass
+
+    async def get(self, request: web.Request, token: str) -> web.Response:
+        """Serve exactly the feed associated with the supplied bearer token."""
+        manager: CalendarFeedManager | None = self.hass.data.get(DOMAIN, {}).get("feed_manager")
+        if manager is None:
+            return web.Response(status=503, text="Calendar feeds are temporarily unavailable")
+        rendered = manager.render(token)
+        if rendered is None:
+            return web.Response(status=404, text="Calendar feed not found")
+        body, stale = rendered
+        etag = hashlib.sha256(body.encode("utf-8")).hexdigest()
+        if request.headers.get("If-None-Match", "").strip('"') == etag:
+            return web.Response(status=304, headers={"ETag": f'"{etag}"'})
+        headers = {
+            "Cache-Control": "public, max-age=300",
+            "Content-Disposition": 'inline; filename="school-menu.ics"',
+            "ETag": f'"{etag}"',
+        }
+        if stale:
+            headers["X-Menu-Data-Stale"] = "true"
+        return web.Response(
+            text=body,
+            content_type="text/calendar",
+            charset="utf-8",
+            headers=headers,
+        )
