@@ -31,6 +31,19 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [ ] Run HACS validation for packaging/metadata changes.
 - [ ] Verify exact-HEAD GitHub Actions results before declaring a gate passed.
 
+## Shareable meal-calendar feature — accepted for design
+
+- [x] Confirm 18 school-specific feed types: combined, breakfast-only, and lunch-only for each of six schools.
+- [x] Inspect current coordinator, calendar entity, and config-flow architecture.
+- [x] Evaluate existing Home Assistant iCalendar API feed capabilities and limitations.
+- [ ] Confirm whether direct Google Calendar API synchronization is in scope or deferred.
+- [ ] Design both-meal parsing from one LINQ response per school.
+- [ ] Preserve existing entity unique IDs and config-entry compatibility.
+- [ ] Decide whether 18 iCalendar API config entries are acceptable or a dedicated feed endpoint is warranted.
+- [ ] Define external HTTPS, bearer URL secrecy, token rotation/revocation, and failure/cache behavior.
+- [ ] Define 14-day feed window and prove external Google/Apple subscription behavior.
+- [ ] Write implementation/test/migration plan and obtain approval before runtime changes.
+
 ## New implementation proposals
 
 - [ ] Capture each user proposal in `IMPLEMENTATION_ROADMAP.md`.
