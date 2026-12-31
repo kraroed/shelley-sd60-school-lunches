@@ -228,13 +228,16 @@ class CalendarFeedManager:
         await self.store.async_save({"tokens": self.tokens})
 
     async def async_rotate_tokens(self) -> None:
-        """Revoke every existing share URL and issue new independent tokens."""
-        self.tokens = {
+        """Persist replacement tokens before making them active in memory."""
+        new_tokens = {
             feed_id(school_id, feed_type): secrets.token_urlsafe(32)
             for school_id in SCHOOLS
             for feed_type in FEED_TYPES
         }
-        await self._async_save()
+        # Keep the current tokens active unless the complete replacement set
+        # has been durably saved. A failed save must not revoke live URLs.
+        await self.store.async_save({"tokens": new_tokens})
+        self.tokens = new_tokens
 
     def feed_links(self) -> list[tuple[str, str]]:
         """Return administrator-facing links, preferring the configured external URL."""
