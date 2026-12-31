@@ -92,3 +92,13 @@ The shareable meal-calendar proposal below is the first feature approved after t
 - The corrected feature head must pass exact-head CI before the automated gate is complete.
 - Physical Home Assistant installation, public HTTPS reachability, Google Calendar/Apple Calendar subscriptions, menu-correction propagation, and token revocation remain unverified acceptance gates.
 - No release version bump, merge, or release is authorized by this roadmap entry.
+
+
+## Accepted improvement — Grouped menu choices in calendar feeds (2026-12-30)
+
+- **User request:** For schools with menu choices, show the choice headings before their items and make headings bold so families can scan the choices quickly.
+- **Behavior:** Grouped descriptions use Main Menu, Hot n Ready, Grab N Go, Second Line when present, and Shared Items last. Each group's items appear beneath its heading. Any flat source items not present in a group remain visible under Other Items. Schools without groups retain their existing simple item-list descriptions.
+- **Formatting:** Keep standard RFC 5545 `DESCRIPTION` plain text for broad compatibility. Add a best-effort HTML `X-ALT-DESC;FMTTYPE=text/html` with bold headings for clients that support the extension. Client rendering varies; bold is not guaranteed universally.
+- **Compatibility:** No change to feed URLs, tokens, event UIDs, event dates, LINQ request count, polling, or calendar entity IDs. No token rotation is required.
+- **Approval:** User explicitly approved implementation on existing draft PR #3 on 2026-12-30.
+- **Acceptance:** Tests verify deterministic group ordering, Shared Items last, preservation of all flat items, bold HTML alternative, plain-text fallback, and unchanged simple formatting when no groups are present. Physical rendering must be checked in the user's calendar client before claiming cross-client bold support.
