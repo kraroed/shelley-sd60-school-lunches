@@ -73,8 +73,8 @@ This checklist is the operational queue. Keep it aligned with `CURRENT_STATUS.md
 - [x] Implement deterministic menu-group ordering and preserve ungrouped source items.
 - [x] Retain standards-based plain-text DESCRIPTION and add best-effort HTML X-ALT-DESC.
 - [x] Add regression tests for ordering, item preservation, rich alternative, and ungrouped fallback.
-- [ ] Run Python compilation and the full pytest suite on the exact updated PR #3 head.
-- [ ] Confirm GitHub Actions passes on that exact head.
+- [x] Run Python compilation and the full pytest suite on exact PR #3 head `86f235ab2c353b18e3fb7763680c1599d87084fb`; both passed in workflow [52905218482](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52905218482).
+- [x] Confirm HACS validation passes on that exact head in workflow [52905218482](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52905218482).
 - [ ] Physically verify how the user's calendar app renders grouped headings; do not promise bold if the client ignores X-ALT-DESC.
 
 ## New implementation proposals
