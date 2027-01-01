@@ -1,3 +1,16 @@
+## 2026-12-31 — Stable 1.6.0 release and Home Assistant installation verified
+
+- **Release:** Refreshed live GitHub state. Stable release `1.6.0` is published, `draft=false`, `prerelease=false`, with release target `release/1.6.0`. The temporary release branch and `main` both pointed to exact candidate commit `12b96964a826f31166006a742a98cec71e3013ad` at publication.
+- **Automated evidence:** Exact-head workflow [52923004220](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52923004220) passed HACS validation, Python compilation, and the full pytest suite on the stable release candidate.
+- **Physical installation:** User confirmed HACS reports installed version 1.6.0 and Home Assistant was restarted after installation.
+- **Physical operation:** User reports Shelley functionality works and entities are present after the stable installation.
+- **Visibility discrepancy:** User cannot find a corresponding entry in Settings → Devices & services → Integrations. Device information reached through an entity identifies “School Menu” by “LINQ Connect” and device “Shelley SD60 School Lunches.” This is recorded as an unresolved integration-list visibility discrepancy, not a functional failure. No removal, reload, or reinstall was attempted or recommended because the integration is working.
+- **Documentation reconciliation:** Updated `CURRENT_STATUS.md`, `TASK_CHECKLIST.md`, and this log to mark release/CI/installation gates complete and preserve the separate visibility follow-up. Updated the 1.6.0 changelog heading and release evidence from “stable release candidate” to “published stable release.”
+- **Scope:** Documentation-only updates after publication; no runtime code, manifest version, release tag, or release branch was changed. The tagged stable release remains at `12b96964a826f31166006a742a98cec71e3013ad`.
+- **Security:** No calendar feed URLs or bearer tokens were accessed, copied, or recorded.
+- **Remaining limitations:** Integration-list visibility remains unexplained. Menu-correction propagation remains future validation pending a natural source correction; do not modify live menu data to force a test. Other feed variants remain optional checks.
+- **Next:** Preserve the working Home Assistant state. If investigating the visibility discrepancy, use non-disruptive, non-sensitive evidence and document observations separately from hypotheses.
+
 ## 2026-12-31 — Merge calendar feeds and prepare stable 1.6.0
 
 - User authorized moving the validated calendar-feed implementation to `main` and treating real menu-correction propagation as future validation.
