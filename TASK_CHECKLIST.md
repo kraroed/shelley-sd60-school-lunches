@@ -12,17 +12,20 @@
 - [x] Physically validate grouped menu ordering and readable plain-text descriptions in Apple Calendar.
 - [x] Record Apple Calendar's lack of bold HTML heading rendering as a client limitation, not a blocker.
 
-## Stable 1.6.0 release readiness
+## Stable 1.6.0 release and installation
 
-- [x] Update manifest version to stable candidate `1.6.0`.
+- [x] Update manifest version to stable `1.6.0`.
 - [x] Add stable 1.6.0 changelog entry describing the merged feature set and physical validation.
 - [x] Reconcile current status, checklist, and development log after merge.
-- [ ] Pass exact-head Python compilation and full pytest suite on the final stable 1.6.0 candidate.
-- [ ] Pass exact-head HACS validation on the final stable 1.6.0 candidate.
-- [ ] Create temporary branch `release/1.6.0` pointing to the exact CI-tested candidate commit.
-- [ ] Create GitHub tag/release `1.6.0` with target `release/1.6.0`.
-- [ ] Verify stable release is published and not marked prerelease.
-- [ ] User installs stable 1.6.0 and confirms Home Assistant restart and integration operation.
+- [x] Pass exact-head Python compilation and full pytest suite on the final stable 1.6.0 candidate.
+- [x] Pass exact-head HACS validation on the final stable 1.6.0 candidate.
+- [x] Create temporary branch `release/1.6.0` pointing to the exact CI-tested candidate commit `12b96964a826f31166006a742a98cec71e3013ad`.
+- [x] Publish GitHub tag/release `1.6.0` with target `release/1.6.0`.
+- [x] Verify stable release is published and not marked prerelease.
+- [x] User confirms HACS shows installed version 1.6.0.
+- [x] User confirms Home Assistant was restarted after installing stable 1.6.0.
+- [x] User confirms Shelley entities and functionality work after the stable installation.
+- [ ] Investigate why no corresponding entry is visible in Settings → Devices & services → Integrations. This is an unresolved UI/discovery discrepancy, not a reported functional failure. Do not remove, reload, or reinstall the working integration as a diagnostic shortcut.
 
 ## Future validation — do not block stable release
 
@@ -34,3 +37,4 @@
 
 - [x] Treat the previously exposed bearer URL as compromised; never reproduce it in chat, docs, logs, release notes, or PRs.
 - [x] Treat pre-rotation feed URLs as revoked based on the successful Home Assistant rotation UI and replacement subscription. Do not claim independent negative HTTP checks for every old URL.
+- [x] Do not request or display current calendar feed URLs or bearer tokens during post-release verification.
