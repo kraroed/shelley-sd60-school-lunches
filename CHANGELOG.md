@@ -4,7 +4,7 @@
 
 - No unreleased changes recorded.
 
-## 1.6.0 - 2026-12-31 (stable release candidate)
+## 1.6.0 - 2026-12-31 (published stable release)
 
 - Add breakfast and lunch calendar entities for all six schools while preserving existing configured-meal entity IDs and sensor behavior.
 - Add 18 independently tokenized, read-only iCalendar feeds: combined, breakfast-only, and lunch-only for each school.
@@ -13,7 +13,7 @@
 - Group menu choices before their items, keep Shared Items last, retain ungrouped items, and provide plain-text descriptions with a best-effort HTML alternative.
 - Include Home Assistant runtime English translations and regression coverage for translation parity and failed token-save rollback.
 
-**Release gate:** Stable candidate version is `1.6.0`. The full feature set is merged into `main`; PR #3 was merged as `0f6af5a9ac27827a95fd0d25555959df173f8918`. Exact-head workflow [52922110504](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52922110504) passed Python compilation, the full pytest suite, and HACS validation on the pre-release-metadata merge head. The stable version/changelog/status updates require a fresh exact-head CI run before tagging or publication. The user has physically validated installation of prerelease `1.6.0b4`, all-feed rotation UI, replacement of the active Shelley High School Apple Calendar subscription, and grouped menu readability. Menu-correction propagation remains a future natural-change validation and is not a blocker. Apple Calendar does not render the optional bold HTML headings; plain-text grouping is readable and accepted. Do not expose feed URLs or bearer tokens.
+**Release and validation:** Stable release [1.6.0](https://github.com/kraroed/shelley-sd60-school-lunches/releases/tag/1.6.0) was published on 2026-12-31, targeting temporary branch `release/1.6.0` at exact candidate commit `12b96964a826f31166006a742a98cec71e3013ad`. The release is neither draft nor prerelease. Exact-head workflow [52923004220](https://github.com/kraroed/shelley-sd60-school-lunches/actions/runs/52923004220) passed Python compilation, the full pytest suite, and HACS validation. After installing stable 1.6.0 and restarting Home Assistant, the user confirmed Shelley entities and functionality work. The user cannot find a corresponding entry in Settings → Devices & services → Integrations; device information reached through an entity identifies the provider as “School Menu” by “LINQ Connect” and the device as “Shelley SD60 School Lunches.” Track this as an unresolved integration-list visibility discrepancy, not a reported functional failure. Do not remove, reload, or reinstall the working integration as a diagnostic shortcut. Earlier prerelease physical validation confirmed the all-feed rotation UI and replacement Shelley High School Apple Calendar subscription. Apple Calendar does not render optional bold HTML headings; plain-text grouping is readable and accepted. Menu-correction propagation remains a future natural-change validation. Do not expose feed URLs or bearer tokens.
 
 ## 1.6.0b4 - 2026-12-31 (published prerelease)
 
